@@ -1,7 +1,9 @@
+export PATH=$PATH:/usr/local/zig:/usr/local/go/bin
 alias vim="nvim"
 alias ls="ls --color=auto"
 alias la="ls -al"
 alias s="git status"
+alias sz="source ~/.zshrc"
 
 eval # ZSH has a quirk where `preexec` is only run if a command is actually run (i.e
 # pressing ENTER at an empty command line will not cause preexec to fire). This
