@@ -1,10 +1,12 @@
-export PATH=$PATH:/usr/local/zig:/usr/local/go/bin
+export PATH=$PATH:/usr/local/zig:/usr/local/go/bin:~/nvim/bin
 alias vim="nvim"
 alias ls="ls --color=auto"
 alias la="ls -al"
 alias s="git status"
 alias sz="source ~/.zshrc"
-
+alias ..="cd .."
+alias w="cd /mnt/c/Users/logan"
+alias m="make -C build"
 eval # ZSH has a quirk where `preexec` is only run if a command is actually run (i.e
 # pressing ENTER at an empty command line will not cause preexec to fire). This
 # can cause timing issues, as a user who presses "ENTER" without running a command
