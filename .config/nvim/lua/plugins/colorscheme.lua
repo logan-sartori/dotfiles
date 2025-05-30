@@ -4,7 +4,7 @@ return {
 		lazy = false,
 		priority = 1000,
 		init = function()
-			vim.cmd.colorscheme("lackluster-hack")
+			vim.cmd.colorscheme("lackluster-dark")
 		end,
 	},
 }
