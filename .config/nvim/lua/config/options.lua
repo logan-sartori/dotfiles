@@ -44,3 +44,7 @@ opt.mouse = "a"
 opt.clipboard = "unnamedplus"
 opt.timeoutlen = 500
 opt.completeopt = "menuone,noselect"
+
+vim.diagnostic.config({
+	virtual_text = true,
+})
