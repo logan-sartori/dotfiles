@@ -16,4 +16,8 @@ return {
 		},
 	},
 	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+	{
+		"bjarneo/ash.nvim",
+		name = "ash",
+	},
 }
