@@ -3,7 +3,7 @@
 /* @define-color background #121212; */
 
 * {
-  /* background-color: @background; */
+  background-color: @background;
   color: @foreground;
 
   border: none;
