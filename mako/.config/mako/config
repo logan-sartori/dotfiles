@@ -1,0 +1,20 @@
+text-color=#e0e0e0
+border-color=#9e9e9e
+background-color=#121212
+anchor=top-right
+default-timeout=5000
+width=420
+outer-margin=20
+padding=10,15
+border-size=2
+max-icon-size=32
+font=JetBrains Mono 14px
+
+[mode=do-not-disturb]
+invisible=true
+
+[mode=do-not-disturb app-name=notify-send]
+invisible=false
+
+[urgency=critical]
+default-timeout=0
