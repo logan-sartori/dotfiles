@@ -1,0 +1,6 @@
+#!/bin/bash
+
+choice=$(grep -E '^Host ' ~/.ssh/config | awk '{for (i=2;i<=NF;i++) if ($i != "*") print $i}' | fuzzel --dmenu --width 15 --prompt "SSH > ")
+
+[ -n "$choice" ] && exec alacritty -e ssh "$choice"
+

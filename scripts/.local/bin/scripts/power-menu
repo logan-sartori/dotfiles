@@ -1,12 +1,13 @@
 #!/bin/bash
 
-choice=$(printf "⏻ Shutdown\n󰜉 Reboot\n Lock\n󰒲 Sleep" | fuzzel --dmenu --lines 4 --width 25)
+choice=$(printf "⏻ Shutdown\n󰜉 Reboot\n Lock\n󰒲 Sleep\n󰗽 Logout" | fuzzel --dmenu --lines 5 --width 25)
 
 case "$choice" in
     "⏻ Shutdown") systemctl poweroff ;;
     "󰜉 Reboot") systemctl reboot ;;
     " Lock") uwsm-app -- hyprlock ;;
     "󰒲 Sleep") uwsm-app -- hyprlock && systemctl suspend ;;
+    "󰗽 Logout") hyprctl dispatch exit ;;
     *) exit 0 ;;
 esac
 
