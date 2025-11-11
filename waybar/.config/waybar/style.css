@@ -1,5 +1,9 @@
+/* Waybar Ash Theme */
+@define-color foreground #e0e0e0;
+/* @define-color background #121212; */
+
 * {
-  background-color: @background;
+  /* background-color: @background; */
   color: @foreground;
 
   border: none;
