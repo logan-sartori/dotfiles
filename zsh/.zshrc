@@ -25,10 +25,6 @@ if command -v zoxide &> /dev/null; then
   }
 fi
 
-open() {
-  xdg-open "$@" >/dev/null 2>&1 &
-}
-
 # Directories
 alias ..='cd ..'
 alias ...='cd ../..'
@@ -44,10 +40,6 @@ alias g='git'
 alias gcm='git commit -m'
 alias gcam='git commit -a -m'
 alias gcad='git commit -a --amend'
-
-# ENVs
-export EDITOR="nvim"
-export SUDO_EDITOR="$EDITOR"
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
