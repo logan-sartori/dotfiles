@@ -1,6 +1,7 @@
 # Config reload
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
+alias t='tmux a'
 
 # File system
 if command -v eza &> /dev/null; then
