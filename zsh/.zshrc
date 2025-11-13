@@ -4,8 +4,12 @@ PATH=/home/logan/.local/bin/scripts:$PATH
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
 alias t='tmux'
+alias ta='tmux a'
+alias tat='tmux a -t'
+alias tl='tmux ls'
 alias tn='tmux new-session -t'
 alias tk='tmux kill-session -t'
+alias e='exit'
 
 mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
