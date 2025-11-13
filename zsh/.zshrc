@@ -3,7 +3,13 @@ PATH=/home/logan/.local/bin/scripts:$PATH
 # Config reload
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
-alias t='tmux a'
+alias t='tmux'
+alias tn='tmux new-session -t'
+alias tk='tmux kill-session -t'
+
+mktmp() {
+  cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
+}
 
 # File system
 if command -v eza &> /dev/null; then
