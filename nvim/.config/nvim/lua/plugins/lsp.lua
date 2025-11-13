@@ -53,6 +53,18 @@ return {
 						},
 					},
 				},
+				pyright = {
+					settings = {
+						python = {
+							analysis = {
+								typeCheckingMode = "basic",
+								autoImportCompletions = true,
+								autoSearchPaths = true,
+								useLibaryCodeForTypes = true,
+							},
+						},
+					},
+				},
 			}
 
 			local ensure_installed = vim.tbl_keys(servers or {})

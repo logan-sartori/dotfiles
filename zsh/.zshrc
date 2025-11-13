@@ -1,3 +1,5 @@
+# Path
+PATH=/home/logan/.local/bin/scripts:$PATH
 # Config reload
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
