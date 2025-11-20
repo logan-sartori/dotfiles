@@ -1,6 +1,8 @@
 # Path
 PATH=/home/logan/.local/bin/scripts:$PATH
 
+alias screenshot='grim -g "$(slurp)" - | wl-copy'
+
 # Config reload
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
