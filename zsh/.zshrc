@@ -53,12 +53,12 @@ n() { if [ "$#" -eq 0 ]; then nvim .; else nvim "$@"; fi; }
 
 # Git
 alias s='git status'
-# alias g='git'
-# alias gp='git push'
-# alias ga='git add .'
-# alias gcm='git commit -m'
-# alias gcam='git commit -a -m'
-# alias gcad='git commit -a --amend'
+alias g='git'
+alias gp='git push'
+alias ga='git add .'
+alias gcm='git commit -m'
+alias gcam='git commit -a -m'
+alias gcad='git commit -a --amend'
 
 # Plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
