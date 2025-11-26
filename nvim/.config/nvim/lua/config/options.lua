@@ -45,6 +45,8 @@ opt.clipboard = "unnamedplus"
 opt.timeoutlen = 500
 opt.completeopt = "menuone,noselect"
 
+opt.pumheight = 10
+
 vim.diagnostic.config({
 	virtual_text = true,
 })

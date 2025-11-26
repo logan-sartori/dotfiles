@@ -42,13 +42,13 @@ return {
 				["<C-p>"] = cmp.mapping.select_prev_item(),
 
 				-- scroll the documentation window [b]ack / [f]orward
-				["<C-b>"] = cmp.mapping.scroll_docs(-4),
-				["<C-f>"] = cmp.mapping.scroll_docs(4),
+				-- ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+				-- ["<C-f>"] = cmp.mapping.scroll_docs(4),
 
 				-- accept ([y]es) the completion.
 				--  this will auto-import if your LSP supports it.
 				--  this will expand snippets if the LSP sent a snippet.
-				["<C-y>"] = cmp.mapping.confirm({ select = true }),
+				["<C-f>"] = cmp.mapping.confirm({ select = true }),
 
 				-- if you prefer more traditional completion keymaps,
 				-- you can uncomment the following lines
