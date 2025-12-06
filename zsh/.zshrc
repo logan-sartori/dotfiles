@@ -133,3 +133,6 @@ eval "$(fzf --zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
+
+# opencode
+export PATH=/home/logan/.opencode/bin:$PATH
