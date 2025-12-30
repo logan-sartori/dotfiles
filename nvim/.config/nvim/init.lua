@@ -1,19 +1,130 @@
--- plugin manager
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.wrap = false
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+vim.opt.softtabstop = 4
+vim.opt.smartindent = true
+vim.opt.breakindent = true
+vim.opt.swapfile = false
+vim.opt.signcolumn = "yes"
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+vim.keymap.set('n', '<leader>u', ':update<CR> :source<CR>')
+vim.keymap.set('n', '<leader>w', ':write<CR>')
+vim.keymap.set('n', '<leader>q', ':quit<CR>')
+
+-- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable",
-		lazypath,
-	})
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+  if vim.v.shell_error ~= 0 then
+    vim.api.nvim_echo({
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
+    }, true, {})
+    vim.fn.getchar()
+    os.exit(1)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
--- configs
-require("config.options")
-require("config.keymaps")
-require("config.autocmds")
-require("config.lazy")
+-- Setup plugins
+require("lazy").setup({
+	{ "slugbyte/lackluster.nvim" },
+    { "lewis6991/gitsigns.nvim" },
+    { "stevearc/oil.nvim" },
+	{
+	    "nvim-lualine/lualine.nvim",
+	    dependencies = { "nvim-tree/nvim-web-devicons" },
+	},
+	{
+	    "nvim-treesitter/nvim-treesitter",
+	    build = ":TSUpdate",
+	},
+    {
+        "nvim-telescope/telescope.nvim",
+        dependencies = { "nvim-lua/plenary.nvim" }
+    },
+    { "L3MON4D3/LuaSnip" },
+    { "windwp/nvim-autopairs", event = "InsertEnter" },
+    -- lsp
+    { "williamboman/mason.nvim" },
+    { "williamboman/mason-lspconfig.nvim" },
+    { "neovim/nvim-lspconfig" },
+    -- completion
+    { "hrsh7th/nvim-cmp" },
+    { "hrsh7th/cmp-nvim-lsp" },
+    { "hrsh7th/cmp-buffer" },
+    { "hrsh7th/cmp-path" },
+})
+
+vim.cmd.colorscheme("lackluster")
+
+require("lualine").setup()
+
+require("gitsigns").setup({
+    signs = {
+        add = { text = "+" },
+        change = { text = "~" },
+        delete = { text = "-" },
+    },
+})
+
+local telescope = require("telescope.builtin")
+vim.keymap.set("n", "<leader>ff", telescope.find_files)
+vim.keymap.set("n", "<leader>fr", telescope.oldfiles)
+vim.keymap.set("n", "<leader>fg", telescope.live_grep)
+vim.keymap.set("n", "<leader>fh", telescope.help_tags)
+vim.keymap.set("n", "<leader><leader>", telescope.buffers)
+vim.keymap.set("n", "<leader>/", telescope.current_buffer_fuzzy_find)
+vim.keymap.set("n", "<leader>.", function()
+    telescope.find_files({cwd = vim.fn.expand("%:p:h")})
+end)
+
+require("nvim-autopairs").setup()
+
+require("oil").setup()
+vim.keymap.set("n", "<leader>e", ":Oil<CR>")
+
+require("mason").setup()
+require("mason-lspconfig").setup({
+  ensure_installed = { "lua_ls", "clangd" },
+  automatic_installation = true,
+})
+
+local capabilities =  require("cmp_nvim_lsp").default_capabilities(
+    vim.lsp.protocol.make_client_capabilities()
+)
+vim.lsp.config.lua_ls = {
+    settings = { Lua = { diagnostics = { globals = { "vim" } } } },
+    capabilities = capabilities,
+}
+vim.lsp.config.clangd = {
+    capabilities = capabilities,
+}
+
+local cmp = require("cmp")
+cmp.setup({
+    snippet = {
+        expand = function(args)
+            require("luasnip").lsp_expand(args.body)
+        end,
+    },
+
+    mapping = cmp.mapping.preset.insert({
+        ["<C-Space>"] = cmp.mapping.complete(),
+        ["<C-f>"] = cmp.mapping.confirm({ select = true }),
+    }),
+
+    sources = {
+        { name = "nvim_lsp" },
+        { name = "buffer" },
+        { name = "path" },
+    },
+})
