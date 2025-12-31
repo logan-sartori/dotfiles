@@ -1,0 +1,89 @@
+#!/bin/bash
+
+# Tmux Session Switcher
+# Quickly switch between tmux sessions or create new ones from project directories
+
+DIRS=(
+  "$HOME/dotfiles"
+  "$HOME/dev"
+)
+
+# Check for required tools
+if ! command -v fd &>/dev/null; then
+  echo "Error: 'fd' is not installed. Please install fd-find."
+  exit 1
+fi
+
+if ! command -v fzf &>/dev/null; then
+  echo "Error: 'fzf' is not installed. Please install fzf."
+  exit 1
+fi
+
+# Pick directory or session
+if [[ $# == 1 ]]; then
+  selected="$1"
+else
+  # Combine existing sessions and available directories
+  selected=$(
+    {
+      # List existing tmux sessions
+      tmux list-sessions -F "#{session_name}" 2>/dev/null | sed 's/^/[session] /'
+      
+      # List directories from configured paths
+      fd . "${DIRS[@]}" \
+        --type=dir \
+        --max-depth=1 \
+        --full-path \
+        2>/dev/null | sed 's/^/[dir] /'
+    } | fzf --height=40% \
+           --border \
+           --header="Select tmux session or directory" \
+           --preview='
+             if [[ {} == \[session\]* ]]; then
+               session=$(echo {} | sed "s/^\[session\] //")
+               tmux list-windows -t "$session" -F "#{window_index}: #{window_name} #{pane_current_path}"
+             else
+               dir=$(echo {} | sed "s/^\[dir\] //")
+               ls -lah "$dir" 2>/dev/null
+             fi
+           ' \
+           --preview-window=right:50% \
+    | sed 's/^\[[^]]*\] //'
+  )
+fi
+
+# Exit if nothing selected
+[[ -z "$selected" ]] && exit 0
+
+# Determine if selected is an existing session or a directory
+if tmux has-session -t "$selected" 2>/dev/null; then
+  # It's an existing session name
+  selected_name="$selected"
+else
+  # It's a directory path - create session name from it
+  selected_name=$(realpath --relative-to="$HOME" "$selected" 2>/dev/null | tr '/.' '__')
+  
+  # If realpath fails (maybe path doesn't exist), use basename
+  if [[ -z "$selected_name" ]]; then
+    selected_name=$(basename "$selected" | tr '/.' '__')
+  fi
+  
+  # Create new session if it doesn't exist
+  if ! tmux has-session -t "$selected_name" 2>/dev/null; then
+    if [[ -d "$selected" ]]; then
+      tmux new-session -ds "$selected_name" -c "$selected"
+    else
+      echo "Error: Directory '$selected' does not exist."
+      exit 1
+    fi
+  fi
+fi
+
+# Switch to the session
+if [[ -n "$TMUX" ]]; then
+  # We're inside tmux, switch client
+  tmux switch-client -t "$selected_name"
+else
+  # We're outside tmux, attach to session
+  tmux attach -t "$selected_name"
+fi
