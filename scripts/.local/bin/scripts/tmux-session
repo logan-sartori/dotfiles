@@ -60,13 +60,14 @@ if tmux has-session -t "$selected" 2>/dev/null; then
   # It's an existing session name
   selected_name="$selected"
 else
-  # It's a directory path - create session name from it
-  selected_name=$(realpath --relative-to="$HOME" "$selected" 2>/dev/null | tr '/.' '__')
-  
-  # If realpath fails (maybe path doesn't exist), use basename
-  if [[ -z "$selected_name" ]]; then
-    selected_name=$(basename "$selected" | tr '/.' '__')
-  fi
+  # # It's a directory path - create session name from it
+  # selected_name=$(realpath --relative-to="$HOME" "$selected" 2>/dev/null | tr '/.' '__')
+  #
+  # # If realpath fails (maybe path doesn't exist), use basename
+  # if [[ -z "$selected_name" ]]; then
+  #   selected_name=$(basename "$selected" | tr '/.' '__')
+  # fi
+  selected_name=$(basename "$selected")
   
   # Create new session if it doesn't exist
   if ! tmux has-session -t "$selected_name" 2>/dev/null; then

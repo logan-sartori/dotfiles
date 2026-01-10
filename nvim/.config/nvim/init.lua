@@ -9,6 +9,7 @@ vim.opt.smartindent = true
 vim.opt.breakindent = true
 vim.opt.swapfile = false
 vim.opt.signcolumn = "yes"
+vim.opt.scrolloff = 8
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
@@ -16,6 +17,29 @@ vim.g.maplocalleader = "\\"
 vim.keymap.set("n", "<leader>u", ":update<CR> :source<CR>")
 vim.keymap.set("n", "<leader>w", ":write<CR>")
 vim.keymap.set("n", "<leader>q", ":quit<CR>")
+
+-- move to window using the <ctrl> hjkl keys
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+
+-- resize window using <ctrl> arrow keys
+vim.keymap.set("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
+vim.keymap.set("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
+vim.keymap.set("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
+vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
+
+-- clear search with <esc>
+vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and clear hlsearch" })
+
+-- quit
+vim.keymap.set("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
+
+-- buffers
+vim.keymap.set("n", "<Tab>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
+vim.keymap.set("n", "<S-Tab>", "<cmd>bnext<cr>", { desc = "Next buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete buffer" })
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -37,6 +61,7 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup plugins
 require("lazy").setup({
 	{ "slugbyte/lackluster.nvim" },
+	{ "vague-theme/vague.nvim" },
 	{ "lewis6991/gitsigns.nvim" },
 	{ "stevearc/oil.nvim" },
 	{
@@ -65,7 +90,7 @@ require("lazy").setup({
 	{ "hrsh7th/cmp-path" },
 })
 
-vim.cmd.colorscheme("lackluster")
+vim.cmd.colorscheme("lackluster-dark")
 
 require("lualine").setup()
 
