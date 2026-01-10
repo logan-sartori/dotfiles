@@ -1,10 +1,10 @@
 /* Waybar Ash Theme */
-@define-color foreground #121212;
-/* @define-color background #121212; */
+@define-color bg #121212;
+@define-color fg #e0e0e0;
 
 * {
-  background-color: transparent;
-  color: @foreground;
+  background-color: @bg;
+  color: @fg;
 
   border: none;
   border-radius: 0;
@@ -22,12 +22,12 @@
 }
 
 .popup {
-  background: @foreground;
-  border: 1px solid white;
+  background: @bg;
+  border: 1px solid @fg;
 }
 
 .popup label {
-  color: white;
+  color: @fg;
 }
 
 #workspaces button {
@@ -69,5 +69,5 @@
 
 tooltip {
   padding: 2px;
-  color: @foreground;
+  color: @fg;
 }
