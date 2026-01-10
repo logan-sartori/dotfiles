@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALL_DIR="${1:-$HOME/Pictures/wallpapers}"
+LINK="$HOME/Pictures/wallpapers/current"
+
+# allowed image extensions (case-insensitive)
+mapfile -t pics < <(
+  find "$WALL_DIR" -maxdepth 1 -type f \
+    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+  | sort
+)
+
+if (( ${#pics[@]} == 0 )); then
+  echo "No wallpapers found in: $WALL_DIR" >&2
+  exit 1
+fi
+
+# figure out current target (if any)
+current_target=""
+if [[ -L "$LINK" ]]; then
+  current_target="$(readlink -f "$LINK" || true)"
+fi
+
+# pick next
+next="${pics[0]}"
+if [[ -n "$current_target" ]]; then
+  for i in "${!pics[@]}"; do
+    if [[ "${pics[$i]}" == "$current_target" ]]; then
+      next_index=$(( (i + 1) % ${#pics[@]} ))
+      next="${pics[$next_index]}"
+      break
+    fi
+  done
+fi
+
+# update symlink
+ln -sf "$next" "$LINK"
+
+# tell hyprpaper to reload
+pkill -x hyprpaper || true
+hyprpaper >/dev/null 2>&1 &
+sleep 0.1
+hyprctl hyprpaper preload "$LINK" >/dev/null 2>&1 || true
+hyprctl hyprpaper wallpaper ",$LINK" >/dev/null 2>&1 || true
+
+notify-send "Wallpaper" "$(basename "$next")"
+
