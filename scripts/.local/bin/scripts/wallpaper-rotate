@@ -2,6 +2,7 @@
 set -euo pipefail
 
 WALL_DIR="${1:-$HOME/Pictures/wallpapers}"
+DIRECTION="${2:-next}"
 LINK="$HOME/Pictures/wallpapers/current"
 
 # allowed image extensions (case-insensitive)
@@ -22,16 +23,25 @@ if [[ -L "$LINK" ]]; then
   current_target="$(readlink -f "$LINK" || true)"
 fi
 
-# pick next
+# pick next or previous
 next="${pics[0]}"
 if [[ -n "$current_target" ]]; then
   for i in "${!pics[@]}"; do
     if [[ "${pics[$i]}" == "$current_target" ]]; then
-      next_index=$(( (i + 1) % ${#pics[@]} ))
+      if [[ "$DIRECTION" == "prev" ]]; then
+        next_index=$(( (i - 1 + ${#pics[@]}) % ${#pics[@]} ))
+      else
+        next_index=$(( (i + 1) % ${#pics[@]} ))
+      fi
       next="${pics[$next_index]}"
       break
     fi
   done
+else
+  # no current target, start from end if prev
+  if [[ "$DIRECTION" == "prev" ]]; then
+    next="${pics[-1]}"
+  fi
 fi
 
 # update symlink
