@@ -10,3 +10,38 @@ vim.opt.breakindent = true
 vim.opt.swapfile = false
 vim.opt.signcolumn = "yes"
 vim.opt.scrolloff = 8
+
+-- Clipboard
+vim.opt.clipboard = "unnamedplus"
+
+-- Mouse
+vim.opt.mouse = "a"
+
+-- Encoding
+vim.opt.encoding = "utf-8"
+vim.opt.fileencoding = "utf-8"
+
+-- Search
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+-- Backup
+vim.opt.backup = false
+vim.opt.writebackup = false
+vim.opt.undofile = true
+vim.opt.undolevels = 10000
+
+-- Performance
+vim.opt.updatetime = 300
+vim.opt.timeoutlen = 300
+
+-- UI
+vim.opt.termguicolors = true
+vim.opt.cursorline = true
+vim.opt.showmode = false
+
+-- Splits
+vim.opt.splitbelow = true
+vim.opt.splitright = true

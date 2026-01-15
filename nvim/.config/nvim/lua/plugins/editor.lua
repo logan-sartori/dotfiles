@@ -2,25 +2,101 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
+		config = function()
+			local status_ok, configs = pcall(require, "nvim-treesitter.configs")
+			if not status_ok then
+				return
+			end
+
+			configs.setup({
+				ensure_installed = {
+					"lua",
+					"c",
+					"cpp",
+					"python",
+					"javascript",
+					"typescript",
+					"html",
+					"css",
+					"json",
+					"yaml",
+					"bash",
+					"vim",
+					"vimdoc",
+				},
+				sync_install = false,
+				auto_install = true,
+				highlight = {
+					enable = true,
+					additional_vim_regex_highlighting = false,
+				},
+				indent = { enable = true },
+				incremental_selection = {
+					enable = true,
+					keymaps = {
+						init_selection = "<C-space>",
+						node_incremental = "<C-space>",
+						scope_incremental = false,
+						node_decremental = "<bs>",
+					},
+				},
+			})
+		end,
 	},
 	{
 		"nvim-telescope/telescope.nvim",
-		dependencies = { "nvim-lua/plenary.nvim" },
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope-fzf-native.nvim",
+		},
 		config = function()
-			local telescope = require("telescope.builtin")
+			local telescope = require("telescope")
+			local builtin = require("telescope.builtin")
+
+			telescope.setup({
+				defaults = {
+					mappings = {
+						i = {
+							["<C-u>"] = false,
+							["<C-d>"] = false,
+						},
+					},
+				},
+			})
+
+			pcall(telescope.load_extension, "fzf")
 
 			vim.keymap.set("n", "<leader>ff", function()
-				telescope.find_files({ cwd = vim.fn.expand("%:p:h") })
+				builtin.find_files({ cwd = vim.fn.expand("%:p:h") })
 			end)
-
-			vim.keymap.set("n", "<leader>fr", telescope.oldfiles)
-			vim.keymap.set("n", "<leader>fg", telescope.live_grep)
-			vim.keymap.set("n", "<leader>fh", telescope.help_tags)
-			vim.keymap.set("n", "<leader><leader>", telescope.buffers)
-			vim.keymap.set("n", "<leader>/", telescope.current_buffer_fuzzy_find)
+			vim.keymap.set("n", "<leader>F", builtin.find_files)
+			vim.keymap.set("n", "<leader>fr", builtin.oldfiles)
+			vim.keymap.set("n", "<leader>fg", builtin.live_grep)
+			vim.keymap.set("n", "<leader>fh", builtin.help_tags)
+			vim.keymap.set("n", "<leader><leader>", builtin.buffers)
+			vim.keymap.set("n", "<leader>/", builtin.current_buffer_fuzzy_find)
+			vim.keymap.set("n", "<leader>sd", builtin.diagnostics)
 		end,
 	},
+	{
+		"nvim-telescope/telescope-fzf-native.nvim",
+		build = "make",
+		cond = vim.fn.executable("make") == 1,
+	},
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = true },
+	{
+		"folke/flash.nvim",
+		event = "VeryLazy",
+		---@type Flash.Config
+		opts = {},
+		keys = {
+			{ "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
+			{ "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+			{ "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
+			{ "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
+			{ "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
+		},
+	},
 	{
 		"stevearc/conform.nvim",
 		config = function()
@@ -28,10 +104,22 @@ return {
 				formatters_by_ft = {
 					lua = { "stylua" },
 					c = { "clang_format" },
+					cpp = { "clang_format" },
+					python = { "black" },
+					javascript = { "prettier" },
+					typescript = { "prettier" },
+					html = { "prettier" },
+					css = { "prettier" },
+					json = { "prettier" },
+					yaml = { "prettier" },
+					markdown = { "prettier" },
 				},
-				format_on_save = true,
+				format_on_save = {
+					timeout_ms = 500,
+					lsp_fallback = true,
+				},
 			})
-			vim.keymap.set("n", "<leader>F", function()
+			vim.keymap.set("n", "<leader>cf", function()
 				require("conform").format({ lsp_fallback = true, async = false, timeout_ms = 3000 })
 			end)
 		end,
