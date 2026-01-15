@@ -90,7 +90,8 @@ require("lazy").setup({
 	{ "hrsh7th/cmp-path" },
 })
 
-vim.cmd.colorscheme("lackluster-dark")
+-- vim.cmd.colorscheme("lackluster-dark")
+vim.cmd.colorscheme("vague")
 
 require("lualine").setup()
 
@@ -103,15 +104,17 @@ require("gitsigns").setup({
 })
 
 local telescope = require("telescope.builtin")
-vim.keymap.set("n", "<leader>ff", telescope.find_files)
+
+vim.keymap.set("n", "<leader>ff", function()
+	telescope.find_files({ cwd = vim.fn.expand("%:p:h") })
+end)
+
+vim.keymap.set("n", "<leader>F", telescope.find_files)
 vim.keymap.set("n", "<leader>fr", telescope.oldfiles)
 vim.keymap.set("n", "<leader>fg", telescope.live_grep)
 vim.keymap.set("n", "<leader>fh", telescope.help_tags)
 vim.keymap.set("n", "<leader><leader>", telescope.buffers)
 vim.keymap.set("n", "<leader>/", telescope.current_buffer_fuzzy_find)
-vim.keymap.set("n", "<leader>.", function()
-	telescope.find_files({ cwd = vim.fn.expand("%:p:h") })
-end)
 
 require("nvim-autopairs").setup()
 
