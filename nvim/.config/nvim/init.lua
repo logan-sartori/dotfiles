@@ -20,4 +20,4 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup plugins
 require("lazy").setup({ import = "plugins" })
 
-vim.cmd.colorscheme("vague")
+vim.cmd.colorscheme("lackluster-dark")

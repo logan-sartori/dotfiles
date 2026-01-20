@@ -66,12 +66,15 @@ return {
 
 			pcall(telescope.load_extension, "fzf")
 
-			vim.keymap.set("n", "<leader>ff", function()
+			vim.keymap.set("n", "<leader>f.", function()
 				builtin.find_files({ cwd = vim.fn.expand("%:p:h") })
 			end)
-			vim.keymap.set("n", "<leader>F", builtin.find_files)
+			vim.keymap.set("n", "<leader>ff", builtin.find_files)
 			vim.keymap.set("n", "<leader>fr", builtin.oldfiles)
 			vim.keymap.set("n", "<leader>fg", builtin.live_grep)
+			vim.keymap.set("n", "<leader>g.", function()
+				builtin.live_grep({ cwd = vim.fn.expand("%:p:h") })
+			end)
 			vim.keymap.set("n", "<leader>fh", builtin.help_tags)
 			vim.keymap.set("n", "<leader><leader>", builtin.buffers)
 			vim.keymap.set("n", "<leader>/", builtin.current_buffer_fuzzy_find)
@@ -90,11 +93,46 @@ return {
 		---@type Flash.Config
 		opts = {},
 		keys = {
-			{ "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-			{ "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
-			{ "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
-			{ "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
-			{ "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
+			{
+				"s",
+				mode = { "n", "x", "o" },
+				function()
+					require("flash").jump()
+				end,
+				desc = "Flash",
+			},
+			{
+				"S",
+				mode = { "n", "x", "o" },
+				function()
+					require("flash").treesitter()
+				end,
+				desc = "Flash Treesitter",
+			},
+			{
+				"r",
+				mode = "o",
+				function()
+					require("flash").remote()
+				end,
+				desc = "Remote Flash",
+			},
+			{
+				"R",
+				mode = { "o", "x" },
+				function()
+					require("flash").treesitter_search()
+				end,
+				desc = "Treesitter Search",
+			},
+			{
+				"<c-s>",
+				mode = { "c" },
+				function()
+					require("flash").toggle()
+				end,
+				desc = "Toggle Flash Search",
+			},
 		},
 	},
 	{
@@ -125,3 +163,4 @@ return {
 		end,
 	},
 }
+

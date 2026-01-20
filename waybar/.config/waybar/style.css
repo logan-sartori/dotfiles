@@ -1,73 +1,76 @@
-/* Waybar Ash Theme */
-@define-color bg #121212;
-@define-color fg #e0e0e0;
-
 * {
-  background-color: @bg;
-  color: @fg;
+    background-color: #121212;
+    color: #e0e0e0;
 
-  border: none;
-  border-radius: 0;
-  min-height: 0;
-  font-family: 'JetBrainsMono Nerd Font';
-  font-size: 14px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: 'JetBrainsMono Nerd Font';
+    font-size: 14px;
 }
 
 .modules-left {
-  margin-left: 8px;
+    margin-left: 8px;
 }
 
 .modules-right {
-  margin-right: 8px;
+    margin-right: 8px;
 }
 
 .popup {
-  background: @bg;
-  border: 1px solid @fg;
+    background: #121212;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
 }
 
 .popup label {
-  color: @fg;
+    color: #e0e0e0;
 }
 
 #workspaces button {
-  all: initial;
-  padding: 0 6px;
-  margin: 0 1.5px;
-  min-width: 14px;
+    all: initial;
+    padding: 0 6px;
+    margin: 0 1.5px;
+    min-width: 14px;
+    border-radius: 0;
 }
 
 #workspaces button.empty {
-  opacity: 0.5;
+    opacity: 0.5;
+}
+
+#mpris {
+    margin-right: 30px;
+    opacity: 0.5;
 }
 
 #cpu {
-  margin-right: 10px;
+    margin-right: 10px;
 }
 
 #pulseaudio {
-  margin-right: 30px;
+    margin-right: 30px;
 }
 
 #custom-arch {
-  min-width: 14px;
-  margin: 0 7.5px;
-  margin-top: 1px;
+    min-width: 14px;
+    margin: 0 7.5px;
+    margin-top: 1px;
 }
 
 #tray {
-  margin-right: 30px;
+    margin-right: 30px;
 }
 
 #network {
-  margin-right: 30px;
+    margin-right: 30px;
 }
 
 #custom-expand-icon {
-  margin-right: 30px;
+    margin-right: 30px;
 }
 
 tooltip {
-  padding: 2px;
-  color: @fg;
+    padding: 2px;
+    color: #e0e0e0;
 }

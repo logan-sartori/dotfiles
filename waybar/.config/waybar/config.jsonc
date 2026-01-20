@@ -7,10 +7,11 @@
   "modules-left": ["custom/arch", "hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": [
+    "mpris",
     "group/tray-expander",
     "network",
     "pulseaudio",
-    "cpu",
+    "cpu"
   ],
   "hyprland/workspaces": {
     "on-click": "activate",
@@ -38,16 +39,19 @@
   },
   "custom/arch": {
     "format": "<span font='omarchy'>\udb82\udcc7</span>",
+    "tooltip": "Arch Linux"
   },
   "cpu": {
     "interval": 5,
     "format": "󰍛",
-    "on-click": "alacritty -e btop"
+    "on-click": "alacritty -e btop",
+  "tooltip-format": "{usage}%"
   },
   "clock": {
-    "format": "{:L%A %H:%M}",
+    "format": "{:L%a %I:%M %p}",
     "format-alt": "{:L%d %B W%V %Y}",
-    "tooltip": false,
+    "tooltip": true,
+    "tooltip-format": "{:L%A, %B %d %Y}"
   },
   "network": {
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
@@ -55,7 +59,7 @@
     "format-wifi": "{icon}",
     "format-ethernet": "󰀂",
     "format-disconnected": "󰤮",
-    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+    "tooltip-format-wifi": "{essid} ({frequency} MHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
@@ -88,5 +92,11 @@
   "tray": {
     "icon-size": 12,
     "spacing": 17
+  },
+  "mpris": {
+    "format": "{title} [{position}/{length}]",
+    "tooltip-format": "{artist} - {title}",
+    "title-len": 40,
+    "interval": 1
   }
 }
