@@ -7,6 +7,13 @@
     min-height: 0;
     font-family: 'JetBrainsMono Nerd Font';
     font-size: 14px;
+    transition: all 150ms ease-in-out;
+    letter-spacing: 0;
+}
+
+label {
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .modules-left {
@@ -33,41 +40,95 @@
     margin: 0 1.5px;
     min-width: 14px;
     border-radius: 0;
+    transition: opacity 100ms ease-in-out;
 }
 
 #workspaces button.empty {
-    opacity: 0.5;
+    opacity: 0.4;
+}
+
+#workspaces button.active {
+    color: #bb86fc;
+}
+
+#temperature {
+    margin-right: 15px;
 }
 
 #mpris {
-    margin-right: 30px;
+    margin-right: 20px;
     opacity: 0.5;
 }
 
+#mpris:hover {
+    opacity: 0.8;
+}
+
 #cpu {
-    margin-right: 10px;
+    margin-right: 15px;
+}
+
+#cpu.warning {
+    color: #ffb74d;
+}
+
+#cpu.critical {
+    color: #ff6b6b;
+}
+
+#memory {
+    margin-right: 25px;
+}
+
+#memory.warning {
+    color: #ffb74d;
+}
+
+#memory.critical {
+    color: #ff6b6b;
 }
 
 #pulseaudio {
-    margin-right: 30px;
+    margin-right: 20px;
+}
+
+#pulseaudio:hover {
+    opacity: 0.8;
 }
 
 #custom-arch {
     min-width: 14px;
     margin: 0 7.5px;
     margin-top: 1px;
+    opacity: 0.5;
+}
+
+#custom-arch:hover {
+    opacity: 0.8;
 }
 
 #tray {
-    margin-right: 30px;
+    margin-right: 25px;
 }
 
 #network {
-    margin-right: 30px;
+    margin-right: 25px;
+}
+
+#network:hover {
+    opacity: 0.8;
 }
 
 #custom-expand-icon {
-    margin-right: 30px;
+    margin-right: 25px;
+}
+
+#clock {
+    margin: 0 15px;
+}
+
+#clock:hover {
+    opacity: 0.8;
 }
 
 tooltip {
