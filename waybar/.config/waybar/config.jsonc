@@ -114,8 +114,6 @@
   },
   "mpris": {
     "format": "  {title} [{position}/{length}]",
-    "format-paused": "",
-    "format-stopped": "",
     "tooltip-format": "{artist} - {title}",
     "title-len": 40,
     "interval": 1

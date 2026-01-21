@@ -60,6 +60,13 @@ label {
     opacity: 0.5;
 }
 
+#mpris.paused {
+    opacity: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
 #mpris:hover {
     opacity: 0.8;
 }
