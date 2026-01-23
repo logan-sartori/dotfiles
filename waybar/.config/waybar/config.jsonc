@@ -7,7 +7,6 @@
   "modules-left": ["custom/arch", "hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": [
-    "mpris",
     "group/tray-expander",
     "network",
     "pulseaudio"

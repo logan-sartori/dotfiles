@@ -45,3 +45,9 @@ vim.opt.showmode = false
 -- Splits
 vim.opt.splitbelow = true
 vim.opt.splitright = true
+
+-- Diagnostics
+vim.diagnostic.config({
+	virtual_text = true,
+})
+

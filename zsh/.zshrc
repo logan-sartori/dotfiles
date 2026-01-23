@@ -1,5 +1,8 @@
 # Path
 PATH=/home/logan/.local/bin/scripts:$PATH
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
 
 # Config reload
 alias sz='source ~/.zshrc'

@@ -19,32 +19,32 @@ return {
 			end
 
 			-- Enhanced capabilities for completion
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
-
-			-- LSP server configurations using vim.lsp.config
-			vim.lsp.config.lua_ls = {
-				cmd = { "lua-language-server" },
-				filetypes = { "lua" },
-				on_attach = on_attach,
-				capabilities = capabilities,
-				settings = {
-					Lua = {
-						diagnostics = {
-							globals = { "vim" },
-						},
-						workspace = {
-							library = vim.api.nvim_get_runtime_file("", true),
-						},
-					},
-				},
-			}
-
-			vim.lsp.config.clangd = {
-				cmd = { "clangd" },
-				filetypes = { "c", "cpp", "objc", "objcpp" },
-				on_attach = on_attach,
-				capabilities = capabilities,
-			}
+			-- local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			--
+			-- -- LSP server configurations using vim.lsp.config
+			-- vim.lsp.config.lua_ls = {
+			-- 	cmd = { "lua-language-server" },
+			-- 	filetypes = { "lua" },
+			-- 	on_attach = on_attach,
+			-- 	capabilities = capabilities,
+			-- 	settings = {
+			-- 		Lua = {
+			-- 			diagnostics = {
+			-- 				globals = { "vim" },
+			-- 			},
+			-- 			workspace = {
+			-- 				library = vim.api.nvim_get_runtime_file("", true),
+			-- 			},
+			-- 		},
+			-- 	},
+			-- }
+			--
+			-- vim.lsp.config.clangd = {
+			-- 	cmd = { "clangd" },
+			-- 	filetypes = { "c", "cpp", "objc", "objcpp" },
+			-- 	on_attach = on_attach,
+			-- 	capabilities = capabilities,
+			-- }
 		end,
 	},
 	{
@@ -57,7 +57,7 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "clangd" },
+				ensure_installed = { "lua_ls", "clangd", "gopls" },
 				automatic_installation = true,
 			})
 		end,

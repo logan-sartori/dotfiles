@@ -23,6 +23,7 @@ return {
 					"bash",
 					"vim",
 					"vimdoc",
+					"go",
 				},
 				sync_install = false,
 				auto_install = true,
@@ -163,4 +164,3 @@ return {
 		end,
 	},
 }
-

@@ -1,25 +1,30 @@
 return {
+	-- Themes (installed but NOT applied)
 	{ "slugbyte/lackluster.nvim" },
 	{ "vague-theme/vague.nvim" },
+	{ "ellisonleao/gruvbox.nvim" },
+	{ "catppuccin/nvim", name = "catppuccin" },
+	{ "shaunsingh/nord.nvim" },
+	{ "Mofiqul/dracula.nvim" },
+	{ "EdenEast/nightfox.nvim" },
+	{ "navarasu/onedark.nvim" },
+	{ "rebelot/kanagawa.nvim" },
+	{ "rose-pine/neovim", name = "rose-pine" },
+
+	-- ✅ ACTIVE THEME (pick ONE)
+	{
+		"folke/tokyonight.nvim",
+		lazy = false, -- load immediately
+		priority = 1000, -- load before everything else
+		config = true, -- setup() + colorscheme
+	},
+
+	-- Statusline
 	{
 		"nvim-lualine/lualine.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
-			require("lualine").setup({
-				options = {
-					theme = "auto",
-					component_separators = { left = "", right = "" },
-					section_separators = { left = "", right = "" },
-				},
-				sections = {
-					lualine_a = { "mode" },
-					lualine_b = { "branch", "diff", "diagnostics" },
-					lualine_c = { "filename" },
-					lualine_x = { "encoding", "fileformat", "filetype" },
-					lualine_y = { "progress" },
-					lualine_z = { "location" },
-				},
-			})
+			require("lualine").setup({})
 		end,
 	},
 }
