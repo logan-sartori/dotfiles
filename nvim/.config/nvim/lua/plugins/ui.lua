@@ -14,9 +14,12 @@ return {
 	-- ✅ ACTIVE THEME (pick ONE)
 	{
 		"folke/tokyonight.nvim",
-		lazy = false, -- load immediately
-		priority = 1000, -- load before everything else
-		config = true, -- setup() + colorscheme
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("tokyonight").setup({})
+			vim.cmd.colorscheme("tokyonight")
+		end,
 	},
 
 	-- Statusline

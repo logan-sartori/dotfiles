@@ -3,12 +3,8 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
 		config = function()
-			local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-			if not status_ok then
-				return
-			end
-
-			configs.setup({
+			-- nvim-treesitter is now mainly for parser installation
+			require("nvim-treesitter").setup({
 				ensure_installed = {
 					"lua",
 					"c",
@@ -25,23 +21,20 @@ return {
 					"vimdoc",
 					"go",
 				},
-				sync_install = false,
 				auto_install = true,
-				highlight = {
-					enable = true,
-					additional_vim_regex_highlighting = false,
-				},
-				indent = { enable = true },
-				incremental_selection = {
-					enable = true,
-					keymaps = {
-						init_selection = "<C-space>",
-						node_incremental = "<C-space>",
-						scope_incremental = false,
-						node_decremental = "<bs>",
-					},
-				},
 			})
+
+			-- Enable treesitter highlighting for all filetypes with a parser
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("TreesitterHighlight", { clear = true }),
+				callback = function()
+					if pcall(vim.treesitter.start) then
+						-- Also enable treesitter-based indentation
+						vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
+				end,
+			})
+
 		end,
 	},
 	{

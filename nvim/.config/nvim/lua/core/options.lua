@@ -1,3 +1,7 @@
+-- Leader keys (MUST be set before lazy.nvim loads)
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.wrap = false
