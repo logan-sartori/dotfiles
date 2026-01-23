@@ -19,3 +19,6 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Setup plugins
 require("lazy").setup({ import = "plugins" })
+
+-- Load theme after plugins are available
+require("core.theme").load()

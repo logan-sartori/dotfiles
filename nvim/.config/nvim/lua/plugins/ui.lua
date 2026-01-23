@@ -10,17 +10,7 @@ return {
 	{ "navarasu/onedark.nvim" },
 	{ "rebelot/kanagawa.nvim" },
 	{ "rose-pine/neovim", name = "rose-pine" },
-
-	-- ✅ ACTIVE THEME (pick ONE)
-	{
-		"folke/tokyonight.nvim",
-		lazy = false,
-		priority = 1000,
-		config = function()
-			require("tokyonight").setup({})
-			vim.cmd.colorscheme("tokyonight")
-		end,
-	},
+	{ "folke/tokyonight.nvim" },
 
 	-- Statusline
 	{

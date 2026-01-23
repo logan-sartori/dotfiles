@@ -73,6 +73,24 @@ return {
 			vim.keymap.set("n", "<leader><leader>", builtin.buffers)
 			vim.keymap.set("n", "<leader>/", builtin.current_buffer_fuzzy_find)
 			vim.keymap.set("n", "<leader>sd", builtin.diagnostics)
+			vim.keymap.set("n", "<leader>fc", function()
+				local actions = require("telescope.actions")
+				local action_state = require("telescope.actions.state")
+				builtin.colorscheme({
+					enable_preview = true,
+					attach_mappings = function(prompt_bufnr, map)
+						actions.select_default:replace(function()
+							local selection = action_state.get_selected_entry()
+							actions.close(prompt_bufnr)
+							if selection then
+								vim.cmd.colorscheme(selection.value)
+								require("core.theme").save_theme(selection.value)
+							end
+						end)
+						return true
+					end,
+				})
+			end, { desc = "Colorschemes" })
 		end,
 	},
 	{
