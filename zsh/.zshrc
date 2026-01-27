@@ -20,6 +20,9 @@ mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }
 
+# cat
+alias cat='bat'
+
 # File system
 if command -v eza &> /dev/null; then
   alias ls='eza -lh --group-directories-first --icons=auto'
