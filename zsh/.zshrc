@@ -1,8 +1,10 @@
 # Path
-PATH=/home/logan/.local/bin/scripts:$PATH
+PATH=/home/logan/.local/bin/scripts:$HOME/.local/bin/llama:$PATH
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
+
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$HOME/.local/bin/llama"
 
 # Config reload
 alias sz='source ~/.zshrc'
@@ -11,7 +13,7 @@ alias t='tmux'
 alias ta='tmux a'
 alias tat='tmux a -t'
 alias tl='tmux ls'
-alias tn='tmux new-session -t'
+alias tn='tmux new-session -s new'
 alias tk='tmux kill-session -t'
 alias e='exit'
 
@@ -22,6 +24,8 @@ mktmp() {
 
 # cat
 alias cat='bat'
+
+alias lg='lazygit'
 
 # File system
 if command -v eza &> /dev/null; then

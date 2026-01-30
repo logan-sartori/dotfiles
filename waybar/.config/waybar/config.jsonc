@@ -9,7 +9,9 @@
   "modules-right": [
     "group/tray-expander",
     "network",
-    "pulseaudio"
+    "pulseaudio",
+    "custom/gpu",
+    "custom/cpu"
   ],
   "hyprland/workspaces": {
     "on-click": "activate",
@@ -116,5 +118,17 @@
     "tooltip-format": "{artist} - {title}",
     "title-len": 40,
     "interval": 1
+  },
+  "custom/gpu": {
+    "format": " {}%",
+    "interval": 2,
+    "exec": "/usr/sbin/nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | awk '{print $1}'",
+    "return-type": "text"
+  },
+  "custom/cpu": {
+    "format": " {}%",
+    "interval": 2,
+    "exec": "mpstat 1 1 | awk '/Average/ {usage=100-$12; printf \"%d\", usage}'",
+    "return-type": "text"
   }
 }

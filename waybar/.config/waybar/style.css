@@ -96,7 +96,7 @@ label {
 }
 
 #pulseaudio {
-    margin-right: 20px;
+    margin-right: 25px;
 }
 
 #pulseaudio:hover {
@@ -141,4 +141,11 @@ label {
 tooltip {
     padding: 2px;
     color: #e0e0e0;
+}
+
+#custom-cpu {
+    margin-right: 15;
+}
+#custom-gpu {
+    margin-right: 15;
 }
