@@ -121,13 +121,13 @@
   },
   "custom/gpu": {
     "format": " {}%",
-    "interval": 2,
+    "interval": 5,
     "exec": "/usr/sbin/nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | awk '{print $1}'",
     "return-type": "text"
   },
   "custom/cpu": {
     "format": " {}%",
-    "interval": 2,
+    "interval": 5,
     "exec": "mpstat 1 1 | awk '/Average/ {usage=100-$12; printf \"%d\", usage}'",
     "return-type": "text"
   }
