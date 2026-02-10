@@ -13,8 +13,8 @@ alias t='tmux'
 alias ta='tmux a'
 alias tat='tmux a -t'
 alias tls='tmux ls'
-alias tn='tmux new-session -s new'
-alias tk='tmux kill-session -t'
+alias tn='tmux new-session -s'
+alias tk='tmux kill-session'
 alias e='exit'
 
 # Temp dir

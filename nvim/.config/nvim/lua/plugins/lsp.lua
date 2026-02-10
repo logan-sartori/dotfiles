@@ -11,7 +11,7 @@ return {
 		dependencies = { "williamboman/mason.nvim" },
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "clangd", "gopls" },
+				ensure_installed = { "lua_ls", "clangd", "gopls", "pyright"},
 				automatic_installation = true,
 			})
 		end,
@@ -82,8 +82,10 @@ return {
 				capabilities = capabilities,
 			})
 
+            vim.lsp.config("pyright", { "pyright" }) 
+
 			-- Enable the configured LSP servers
-			vim.lsp.enable({ "lua_ls", "clangd", "gopls" })
+			vim.lsp.enable({ "lua_ls", "clangd", "gopls", "pyright"})
 		end,
 	},
 	{
