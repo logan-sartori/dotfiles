@@ -1,5 +1,5 @@
 # Path
-PATH=/home/logan/.local/bin/scripts:$HOME/.local/bin/llama:$PATH
+PATH=$HOME/.local/bin/scripts:$HOME/.local/bin/llama:$HOME/.local/bin:$PATH
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
