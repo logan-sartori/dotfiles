@@ -1,4 +1,6 @@
 require("core.init")
+    
+require("sniper").setup()
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
