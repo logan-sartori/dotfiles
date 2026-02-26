@@ -1,7 +1,7 @@
 local M = {}
 
 local theme_file = vim.fn.stdpath("config") .. "/.theme"
-local default_theme = "lackluster-dark"
+--local default_theme = "lackluster-dark"
 
 -- Load saved theme or return default
 function M.get_saved_theme()
