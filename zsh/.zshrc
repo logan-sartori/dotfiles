@@ -6,7 +6,7 @@ eval "$(pyenv init - zsh)"
 
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$HOME/.local/bin/llama"
 
-# Config reload
+# Alias
 alias sz='source ~/.zshrc'
 alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
 alias t='tmux'
@@ -16,48 +16,20 @@ alias tls='tmux ls'
 alias tn='tmux new-session -s'
 alias tk='tmux kill-session'
 alias e='exit'
-
-# Temp dir
-mktmp() {
-  cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
-}
-
-# cat
 alias cat='bat'
-
 alias lg='lazygit'
-
-# File system
-if command -v eza &> /dev/null; then
-  alias ls='eza -lh --group-directories-first --icons=auto'
-  alias lsa='ls -a'
-  alias lt='eza --tree --level=2 --long --icons --git'
-  alias lta='lt -a'
-fi
-
-alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
-
-if command -v zoxide &> /dev/null; then
-  alias cd="zd"
-  zd() {
-    if [ $# -eq 0 ]; then
-      builtin cd ~ && return
-    elif [ -d "$1" ]; then
-      builtin cd "$1"
-    else
-      z "$@" && printf "\U000F17A9 " && pwd || echo "Error: Directory not found"
-    fi
-  }
-fi
-
-# Directories
+alias ls='eza --icons --group-directories-first'
+alias l='eza -l --icons --group-directories-first'
+alias la='eza -la --icons --group-directories-first'
+alias ll='eza -lah --icons --group-directories-first'
+alias lt='eza --tree --icons'
+alias cd="z"
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
-
-# Tools
-alias d='docker'
-n() { if [ "$#" -eq 0 ]; then nvim .; else nvim "$@"; fi; }
+mktmp() {
+  cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
+}
 
 # Plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -72,7 +44,6 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
-# zinit light Aloxaf/fzf-tab
 
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
