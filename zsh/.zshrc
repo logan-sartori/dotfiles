@@ -18,8 +18,8 @@ alias tk='tmux kill-session'
 alias e='exit'
 alias cat='bat'
 alias lg='lazygit'
-alias ls='eza --icons --group-directories-first'
-alias l='eza -l --icons --group-directories-first'
+alias l='eza --icons --group-directories-first'
+alias ls='eza -l --icons --group-directories-first'
 alias la='eza -la --icons --group-directories-first'
 alias ll='eza -lah --icons --group-directories-first'
 alias lt='eza --tree --icons'
@@ -27,6 +27,8 @@ alias cd="z"
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
+alias 'usbm'='sudo mount /dev/sdb1 /mnt/usb'
+alias 'usbu'='sudo umount /dev/sdb1'
 mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }
