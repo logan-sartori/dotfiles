@@ -27,8 +27,9 @@ alias cd="z"
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
-alias 'usbm'='sudo mount /dev/sdb1 /mnt/usb'
-alias 'usbu'='sudo umount /dev/sdb1'
+alias usbm='sudo mount /dev/sdb1 /mnt/usb'
+alias usbu='sudo umount /dev/sdb1'
+alias rmr="rm -rf"
 mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }

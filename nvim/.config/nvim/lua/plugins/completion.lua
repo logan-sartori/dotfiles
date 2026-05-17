@@ -13,7 +13,6 @@ return {
 				-- optional but useful:
 				["<C-x>"] = { "hide" }, -- close menu
 				["<C-space>"] = { "show" }, -- manually trigger completion
-				["<CR>"] = { "accept", "fallback" }, -- enter accepts or falls back
 			},
 			sources = {
 				default = { "lsp", "path", "snippets", "buffer" },
