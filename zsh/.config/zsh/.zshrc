@@ -56,3 +56,6 @@ source "$ZDOTDIR/plugins.zsh"
 
 # Prompt/theme
 source "$ZDOTDIR/prompt.zsh"
+
+# opencode
+export PATH=/home/logan/.opencode/bin:$PATH
