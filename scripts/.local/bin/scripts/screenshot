@@ -3,7 +3,7 @@
 choice=$(printf "File\nCopy" | fuzzel --dmenu --lines 2 --width 25)
 
 case "$choice" in
-    "File") grim -g "$(slurp)" ~/Pictures/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').jpg && notify-send "Saved screenshot to ~/Pictures" ;;
+    "File") grim -g "$(slurp)" ~/Pictures/Screenshots/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').jpg && notify-send "Saved screenshot to ~/Pictures/Screenshots" ;;
     "Copy") grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot to clipboard" ;;
     *) exit 0 ;;
 esac
