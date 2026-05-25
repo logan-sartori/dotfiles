@@ -4,7 +4,23 @@ return {
 	{ "folke/todo-comments.nvim", opts = {} },
 	{ "echasnovski/mini.pairs", opts = {} },
 	{ "echasnovski/mini.ai", opts = {} },
-	{ "echasnovski/mini.starter", opts = {} },
+	{
+		"echasnovski/mini.starter", config = function()
+			require('mini.starter').setup({
+				header =
+				[[
+				                                             
+				      ████ ██████           █████      ██
+				     ███████████             █████ 
+				     █████████ ███████████████████ ███   ███████████
+				    █████████  ███    █████████████ █████ ██████████████
+				   █████████ ██████████ █████████ █████ █████ ████ █████
+				 ███████████ ███    ███ █████████ █████ █████ ████ █████
+				██████  █████████████████████ ████ █████ █████ ████ ██████
+				                                                                      ]],
+		})
+	    end,
+	},
 	{ "echasnovski/mini.surround", opts = {} },
 	{
 		"nvim-lualine/lualine.nvim",
@@ -43,7 +59,6 @@ return {
 	{
 		"folke/flash.nvim",
 		event = "VeryLazy",
-		---@type Flash.Config
 		opts = {},
 		keys = {
 			{
@@ -88,4 +103,41 @@ return {
 			},
 		},
 	},
+	{
+	    "folke/snacks.nvim",
+	    priority = 1000,
+	    lazy = false,
+	    opts = {
+		    bigfile = { enabled = true },
+		    input = { enabled = true },
+		    picker = { enabled = true },
+		    notifier = { enabled = true },
+		    quickfile = { enabled = true },
+		    scope = { enabled = true },
+		    scroll = { enabled = true },
+	    },
+	},
+	{
+	    "sphamba/smear-cursor.nvim",
+		config = function()
+			require("smear_cursor").setup({
+			-- enabled = false,
+			cursor_color = "#ffffff",
+
+			never_draw_over_target = true,
+
+			smear_insert_mode = false,
+			min_vertical_distance_smear = 2,
+			min_horizontal_distance_smear = 2,
+
+			time_interval = 17, -- ms
+			stiffness = 0.9,
+			trailing_stiffness = 0.4,
+			damping = 0.99, -- stops bouncing
+
+			-- anticipation = 0.2,
+			-- distance_stop_animating = 0.6,
+		  })
+		end,
+	}
 }

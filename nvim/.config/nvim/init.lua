@@ -1,5 +1,5 @@
 require("core.init")
-    
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -19,6 +19,3 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Setup plugins
 require("lazy").setup({ import = "plugins" })
-
--- Load theme after plugins are available
-require("core.theme").load()
