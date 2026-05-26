@@ -53,8 +53,8 @@ local browser     = "uwsm-app -- zen-browser"
 hl.on("hyprland.start", function ()
   hl.exec_cmd("uwsm-app -- waybar")
   hl.exec_cmd("uwsm-app -- mako")
-  hl.exec_cmd("hypridle")
-  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("uwsm-app -- hypridle")
+  hl.exec_cmd("uwsm-app -- hyprpaper")
   hl.exec_cmd("/usr/lib/polkit-gnome-authentication-agent-1")
 end)
 
