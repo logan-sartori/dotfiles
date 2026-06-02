@@ -7,7 +7,7 @@ return {
 			local fzf = require("fzf-lua")
 
 			-- ── Files ─────────────────────────────────────────────
-			vim.keymap.set("n", "<C-p>", fzf.files, { desc = "Find files" })
+			vim.keymap.set("n", "<C-f>", fzf.files, { desc = "Find files" })
 			vim.keymap.set("n", "<leader>fr", fzf.oldfiles, { desc = "Recent files" })
 			vim.keymap.set("n", "<leader>fe", fzf.resume, { desc = "Resume picker" })
 
