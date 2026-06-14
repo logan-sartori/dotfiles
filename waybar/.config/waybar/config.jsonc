@@ -11,7 +11,7 @@
     "network",
     "pulseaudio",
     "custom/gpu",
-    "custom/cpu"
+    "cpu",
   ],
   "hyprland/workspaces": {
     "on-click": "activate",
@@ -37,35 +37,9 @@
       "5": []
     }
   },
-  "temperature": {
-    "thermal-zone": 2,
-    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-    "critical-threshold": 80,
-    "format": "{temperatureC}°C ",
-    "format-critical": "{temperatureC}°C "
-  },
   "custom/arch": {
     "format": "<span font='omarchy'>\udb82\udcc7</span>",
     "tooltip": "Arch Linux"
-  },
-  "cpu": {
-    "interval": 5,
-    "format": "[ CPU: {usage}% ]",
-    "on-click": "alacritty -e btop",
-    "tooltip-format": "{usage}%",
-    "states": {
-      "warning": 60,
-      "critical": 80
-    }
-  },
-  "memory": {
-    "interval": 5,
-    "format": "[ RAM: {percentage}% ]",
-    "tooltip-format": "{used:0.1f}G / {total:0.1f}G",
-    "states": {
-      "warning": 60,
-      "critical": 80
-    }
   },
   "clock": {
     "format": "{:L%a %I:%M %p}",
@@ -83,8 +57,7 @@
     "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
-    "spacing": 1,
-    "on-click": ""
+    "spacing": 1
   },
   "pulseaudio": {
     "format": "{icon}",
@@ -113,22 +86,18 @@
     "icon-size": 12,
     "spacing": 17
   },
-  "mpris": {
-    "format": "  {title} [{position}/{length}]",
-    "tooltip-format": "{artist} - {title}",
-    "title-len": 40,
-    "interval": 1
-  },
   "custom/gpu": {
-    "format": " {}%",
+    "format": "{}%  ",
     "interval": 5,
     "exec": "/usr/sbin/nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | awk '{print $1}'",
     "return-type": "text"
   },
-  "custom/cpu": {
-    "format": " {}%",
+  "cpu": {
     "interval": 5,
-    "exec": "mpstat 1 1 | awk '/Average/ {usage=100-$12; printf \"%d\", usage}'",
-    "return-type": "text"
-  }
+    "format": "{usage}%  ",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    }
+  },
 }
