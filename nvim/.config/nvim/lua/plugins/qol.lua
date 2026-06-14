@@ -103,20 +103,6 @@ return {
 			},
 		},
 	},
-	-- {
-	-- 	"folke/snacks.nvim",
-	-- 	priority = 1000,
-	-- 	lazy = false,
-	-- 	opts = {
-	-- 		bigfile = { enabled = true },
-	-- 		input = { enabled = true },
-	-- 		picker = { enabled = true },
-	-- 		notifier = { enabled = true },
-	-- 		quickfile = { enabled = true },
-	-- 		scope = { enabled = true },
-	-- 		scroll = { enabled = true },
-	-- 	},
-	-- },
 	{
 		"sphamba/smear-cursor.nvim",
 		config = function()
@@ -142,14 +128,4 @@ return {
 	},
 	{ "mbbill/undotree", keys = { { "<leader>uu", "<cmd>UndotreeToggle<cr>", desc = "Undo tree" } } },
 	{ "chentoast/marks.nvim", event = "BufReadPre", opts = {} },
-	{
-		"christoomey/vim-tmux-navigator",
-		lazy = false,
-		keys = {
-			{ "<C-h>", "<cmd>TmuxNavigateLeft<cr>", desc = "Navigate left" },
-			{ "<C-j>", "<cmd>TmuxNavigateDown<cr>", desc = "Navigate down" },
-			{ "<C-k>", "<cmd>TmuxNavigateUp<cr>", desc = "Navigate up" },
-			{ "<C-l>", "<cmd>TmuxNavigateRight<cr>", desc = "Navigate right" },
-		},
-	},
 }

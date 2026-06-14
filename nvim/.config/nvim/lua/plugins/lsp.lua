@@ -26,9 +26,10 @@ return {
 
 			vim.lsp.config("pyright", {})
 			vim.lsp.config("clangd", {})
+			vim.lsp.config("ols", {})
 
 			-- Enable them
-			vim.lsp.enable({ "lua_ls", "pyright", "clangd" })
+			vim.lsp.enable({ "lua_ls", "pyright", "clangd", "ols" })
 
 			-- Keymaps on attach
 			vim.api.nvim_create_autocmd("LspAttach", {

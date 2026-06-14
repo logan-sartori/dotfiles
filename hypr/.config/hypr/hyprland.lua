@@ -255,7 +255,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("uwsm-app -- discord"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + Z", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(terminal .. " -e zsh -c 'fastfetch; exec zsh'"))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("~/.local/bin/scripts/power-menu"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/.local/bin/scripts/screenshot"))
 hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
