@@ -1,0 +1,5 @@
+amazon-workspaces-bin
+coolercontrol-bin
+yay
+yay-debug
+zen-browser-bin
