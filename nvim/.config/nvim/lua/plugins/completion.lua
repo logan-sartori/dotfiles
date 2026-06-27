@@ -9,6 +9,8 @@ return {
 				["<C-f>"] = { "accept", "fallback" }, -- accept completion
 				["<C-n>"] = { "select_next" }, -- next item
 				["<C-p>"] = { "select_prev" }, -- previous item
+				["<C-h>"] = { "snippet_backward" }, -- previous item
+				["<C-l>"] = { "snippet_forward" }, -- previous item
 
 				-- optional but useful:
 				["<C-x>"] = { "hide" }, -- close menu

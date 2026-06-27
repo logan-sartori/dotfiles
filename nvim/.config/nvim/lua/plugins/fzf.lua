@@ -12,7 +12,7 @@ return {
 			vim.keymap.set("n", "<leader>fe", fzf.resume, { desc = "Resume picker" })
 
 			-- ── Search ────────────────────────────────────────────
-			vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "Live grep" })
+			vim.keymap.set("n", "<C-g>", fzf.live_grep, { desc = "Live grep" })
 			vim.keymap.set("n", "<leader>fw", fzf.grep_cword, { desc = "Grep word under cursor" })
 			vim.keymap.set("n", "<leader>/", fzf.blines, { desc = "Search current buffer" })
 
