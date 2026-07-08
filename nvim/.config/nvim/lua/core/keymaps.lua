@@ -37,3 +37,11 @@ end, { desc = "Close all other buffers" })
 -- vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
 
 vim.keymap.set("n", "<leader><Tab>", "<C-^>", { desc = "Last buffer" })
+
+vim.keymap.set("n", "<leader>xq", function()
+  local qf_open = false
+  for _, win in ipairs(vim.fn.getwininfo()) do
+    if win.quickfix == 1 then qf_open = true break end
+  end
+  vim.cmd(qf_open and "cclose" or "copen")
+end, { desc = "Toggle Quickfix" })

@@ -244,6 +244,9 @@ hl.device({
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("ddcutil setvcp 0x60 0x0f -d 2"))
+hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd("ddcutil setvcp 0x60 0x12 -d 2"))
+
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W", hl.dsp.window.close())

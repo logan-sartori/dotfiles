@@ -87,6 +87,8 @@ alias clean-packages='sudo pacman -Rns $(pacman -Qdtq)'
 alias usbm='sudo mount /dev/sdb1 /mnt/usb'
 alias usbu='sudo umount /dev/sdb1'
 
+alias yt-grab='yt-dlp -f "ba[ext=m4a]" -o "%(title)s.%(ext)s"'
+
 mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }
