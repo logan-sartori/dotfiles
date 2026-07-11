@@ -89,6 +89,9 @@ alias usbu='sudo umount /dev/sdb1'
 
 alias yt-grab='yt-dlp -f "ba[ext=m4a]" -o "%(title)s.%(ext)s"'
 
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
+
 mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }
