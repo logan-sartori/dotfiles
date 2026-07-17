@@ -179,6 +179,7 @@ return {
 		config = function()
 			-- NOTE: you do not need to call setup if you don't want to.
 			require("vague").setup({
+
 				-- optional configuration here
 			})
 		end,
@@ -220,7 +221,7 @@ return {
 				colors = {
 				  -- func = "#4078F2",
 				  -- keyword = "#A627A4",
-				  const = "#FF7676"
+				  const = "#DEE2FF",
 				},
 
 				-- You can modify or extend highlight groups using the `on_highlights` configuration option
