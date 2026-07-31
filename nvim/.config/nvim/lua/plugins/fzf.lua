@@ -14,29 +14,51 @@ return {
 				}
 			})
 
+			-- captured once, at startup — survives any later :cd/:lcd
+			local root_dir = vim.fn.getcwd()
+
 			local function buf_dir()
-				return vim.fn.expand("%:p:h")
+			  local dir = vim.fn.expand('%:p:h')
+			  return dir ~= '' and dir or root_dir
 			end
 
+			local function current_query()
+			  local resume = fzf.config.__resume_data
+			  return resume and resume.last_query or ''
+			end
+
+			local function open(picker_name, scope, query)
+			  local dir = scope == 'buf' and buf_dir() or root_dir
+			  local other = scope == 'buf' and 'root' or 'buf'
+
+			  fzf[picker_name]({
+				cwd = dir,
+				query = query,
+				prompt = string.format('%s (%s) > ', picker_name == 'live_grep' and 'Grep' or 'Files', scope),
+				actions = {
+				  ['ctrl-g'] = function()
+					open(picker_name, other, current_query())
+				  end,
+				},
+			  })
+			end
+
+			vim.keymap.set('n', '<C-f>', function() open('files', 'buf') end,
+			  { desc = 'Files: buf-dir (C-g toggles root)' })
+
+			vim.keymap.set('n', '<C-g>', function() open('live_grep', 'buf') end,
+			  { desc = 'Grep: buf-dir (C-g toggles root)' })
 			-- ── Files ─────────────────────────────────────────────
-			vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "Find files" })
-			vim.keymap.set("n", "<leader>fF", function()
-				require("fzf-lua").files({ cwd = buf_dir() })
-			end, { desc = "Find files" })
 			vim.keymap.set("n", "<leader>fr", fzf.oldfiles, { desc = "Recent files" })
 			vim.keymap.set("n", "<leader>fq", fzf.quickfix, { desc = "Commands" })
 			vim.keymap.set("n", "<leader>.", fzf.resume, { desc = "Resume picker" })
 
 			-- ── Search ────────────────────────────────────────────
-			vim.keymap.set("n", "<leader>sg", fzf.live_grep, { desc = "Live grep" })
-			vim.keymap.set("n", "<leader>sG", function()
-				require("fzf-lua").live_grep({ cwd = buf_dir() })
-			end, { desc = "Live grep" })
 			vim.keymap.set("n", "<leader>sw", fzf.grep_cword, { desc = "Grep word under cursor" })
 			vim.keymap.set("n", "<leader>/", fzf.blines, { desc = "Search current buffer" })
 
 			-- ── Buffers ───────────────────────────────────────────
-			vim.keymap.set("n", "<leader>,", fzf.buffers, { desc = "Buffers" })
+			vim.keymap.set("n", "<leader><leader>", fzf.buffers, { desc = "Buffers" })
 
 			-- ── LSP ───────────────────────────────────────────────
 			vim.keymap.set("n", "gd", fzf.lsp_definitions, { desc = "Definitions" })

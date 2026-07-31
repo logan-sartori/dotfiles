@@ -358,22 +358,22 @@ hl.window_rule({
     float = true,
 })
 
-hl.window_rule({
-    name = "half-height workspace 4",
-    match = {
-        workspace = 4,
-    },
-    pseudo = true,
-    size = { "monitor_w * 0.95", "monitor_h * 0.6" }
-})
-hl.window_rule({
-    name = "half-height workspace 5",
-    match = {
-        workspace = 5,
-    },
-    pseudo = true,
-    size = { "monitor_w * 0.95", "monitor_h * 0.6" }
-})
+-- hl.window_rule({
+--     name = "half-height workspace 4",
+--     match = {
+--         workspace = 4,
+--     },
+--     pseudo = true,
+--     size = { "monitor_w * 0.95", "monitor_h * 0.6" }
+-- })
+-- hl.window_rule({
+--     name = "half-height workspace 5",
+--     match = {
+--         workspace = 5,
+--     },
+--     pseudo = true,
+--     size = { "monitor_w * 0.95", "monitor_h * 0.6" }
+-- })
 
 hl.workspace_rule({ workspace = "1", monitor = "DP-2" })
 hl.workspace_rule({ workspace = "2", monitor = "DP-2" })
