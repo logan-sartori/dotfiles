@@ -272,6 +272,8 @@ hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.swap({ direction = "l"}))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.swap({ direction = "r"}))
 hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.swap({ direction = "u"}))
 hl.bind(mainMod .. " + SHIFT + k", hl.dsp.window.swap({ direction = "d"}))
+hl.bind(mainMod .. " + CTRL + D", hl.dsp.dpms({ action = "disable" }))
+hl.bind(mainMod .. " + CTRL + E", hl.dsp.dpms({ action = "enable" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
