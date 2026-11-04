@@ -231,7 +231,10 @@ require('lazy').setup({
         -- 'default': <C-space> open, <C-n>/<C-p> select, <C-y> accept, <C-e> hide,
         --            <Tab>/<S-Tab> snippet jump, <C-b>/<C-f> scroll docs.
         -- Try 'enter' (accept with <CR>) or 'super-tab' if you prefer.
-        keymap = { preset = 'default' },
+        keymap = {
+          preset = 'default',
+          ['<C-f>'] = { 'accept' },
+        },
         appearance = { nerd_font_variant = 'mono' },
         completion = {
           documentation = { auto_show = true, auto_show_delay_ms = 250 },
