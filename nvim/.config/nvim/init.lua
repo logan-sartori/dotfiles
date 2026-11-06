@@ -87,6 +87,11 @@ require('lazy').setup({
         vim.cmd.colorscheme('vague')
       end,
     },
+    {
+      'catppuccin/nvim',
+      name = "catppuccin",
+      priority = 1000,
+    },
 
     ---------------------------------------------------------------------------
     -- mini.nvim
@@ -403,6 +408,7 @@ map('n', 'n', 'nzzzv', 'Next match (centered)')
 map('n', 'N', 'Nzzzv', 'Prev match (centered)')
 map('n', '<C-d>', '<C-d>zz', 'Half page down (centered)')
 map('n', '<C-u>', '<C-u>zz', 'Half page up (centered)')
+map('n', '<leader><Tab>', '<cmd>b#<cr>', 'Half page up (centered)')
 map('x', '<leader>p', '"_dP', 'Paste without clobbering register')
 map('t', '<Esc><Esc>', [[<C-\><C-n>]], 'Terminal normal mode')
 
