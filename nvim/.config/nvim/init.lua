@@ -151,11 +151,25 @@ require('lazy').setup({
         end
       end,
       opts = {
-        winopts = { height = 0.85, width = 0.85, preview = { layout = 'flex' } },
+        winopts = { height = 0.85, width = 0.85, preview = { layout = 'flex', flip_columns = 140 } },
       },
       keys = {
         { '<leader><leader>', fzf('buffers'), desc = 'Switch buffer' },
         { '<leader>ff', fzf('files'), desc = 'Files' },
+        {
+          "<leader>fF",
+          function()
+            require("fzf-lua").files({ cwd = vim.fn.expand("%:p:h") })
+          end,
+          desc = "Files (buffer dir)",
+        },
+        {
+          "<leader>fG",
+          function()
+            require("fzf-lua").live_grep({ cwd = vim.fn.expand("%:p:h") })
+          end,
+          desc = "Grep (buffer dir)",
+        },
         { '<leader>fg', fzf('live_grep'), desc = 'Live grep' },
         { '<leader>fw', fzf('grep_cword'), desc = 'Grep word under cursor' },
         { '<leader>fw', fzf('grep_visual'), mode = 'x', desc = 'Grep selection' },
