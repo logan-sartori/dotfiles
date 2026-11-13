@@ -84,13 +84,49 @@ require('lazy').setup({
       priority = 1000, -- load before everything else
       config = function()
         require('vague').setup({ transparent = false })
-        vim.cmd.colorscheme('vague')
+        -- vim.cmd.colorscheme('vague')
       end,
     },
     {
       'catppuccin/nvim',
       name = "catppuccin",
       priority = 1000,
+    },
+
+    {
+      "oskarnurm/koda.nvim",
+      lazy = false, -- make sure we load this during startup if it is your main colorscheme
+      priority = 1000, -- make sure to load this before all the other start plugins
+      config = function()
+        require("koda").setup({
+          on_highlights = function(hl, c)
+            -- local var = "#d0d0d0"
+            -- local member = "#a0a0a0"
+            -- local punct = "#5c5c5c"
+            --
+            -- hl["@variable"]               = { fg = var }
+            -- hl["@variable.parameter"]     = { fg = var, italic = true }
+            -- hl["@variable.member"]        = { fg = member }
+            -- hl["@property"]               = { link = "@variable.member" }
+            -- hl["@punctuation.bracket"]    = { fg = punct }
+            -- hl["@punctuation.delimiter"]  = { fg = punct }
+            -- hl["@type"]                   = { fg = c.keyword }
+            --
+            -- hl["@lsp.type.variable"]    = { link = "@variable" }
+            -- hl["@lsp.type.parameter"]   = { link = "@variable.parameter" }
+            -- hl["@lsp.type.property"]    = { link = "@variable.member" }
+            -- hl["@lsp.type.type"]        = { link = "@type" }
+            -- hl["@lsp.type.class"]       = { link = "@type" }
+            -- hl["@lsp.type.enum"]        = { link = "@type" }
+            -- hl["@lsp.type.enumMember"]  = { link = "Constant" }
+            -- hl["@lsp.typemod.variable.globalScope"] = { fg = c.emphasis }
+            -- hl["@lsp.typemod.variable.fileScope"]   = { fg = c.emphasis }
+            -- hl["@lsp.typemod.variable.static"]      = { fg = c.emphasis }
+            -- hl["@lsp.mod.readonly"]                 = {}
+          end,
+        })
+        vim.cmd("colorscheme koda")
+      end,
     },
 
     ---------------------------------------------------------------------------
@@ -382,6 +418,24 @@ require('lazy').setup({
       event = "VeryLazy",
       opts = {},
     },
+    {
+      "christoomey/vim-tmux-navigator",
+      cmd = {
+        "TmuxNavigateLeft",
+        "TmuxNavigateDown",
+        "TmuxNavigateUp",
+        "TmuxNavigateRight",
+        "TmuxNavigatePrevious",
+        "TmuxNavigatorProcessList",
+      },
+      keys = {
+        { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
+        { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
+        { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
+        { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
+        { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+      },
+    }
   },
   defaults = { lazy = false, version = false }, -- plugins: latest commit (many tagged releases are stale)
   install = { colorscheme = { 'vague', 'habamax' } },

@@ -1,0 +1,19 @@
+#!/bin/sh
+
+PIDFILE="$XDG_RUNTIME_DIR/hypr-idle-inhibit.pid"
+
+if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    kill "$(cat "$PIDFILE")"
+    rm -f "$PIDFILE"
+    notify-send "Idle timeout" "Enabled"
+else
+    systemd-inhibit \
+        --what=idle \
+        --who="Hyprland" \
+        --why="User disabled idle timeout" \
+        --mode=block \
+        sleep infinity &
+
+    echo $! > "$PIDFILE"
+    notify-send "Idle timeout" "Disabled"
+fi
