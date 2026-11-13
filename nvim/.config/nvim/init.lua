@@ -467,10 +467,10 @@ map('x', '<leader>p', '"_dP', 'Paste without clobbering register')
 map('t', '<Esc><Esc>', [[<C-\><C-n>]], 'Terminal normal mode')
 
 -- Windows
-map('n', '<C-h>', '<C-w>h', 'Window left')
-map('n', '<C-j>', '<C-w>j', 'Window down')
-map('n', '<C-k>', '<C-w>k', 'Window up')
-map('n', '<C-l>', '<C-w>l', 'Window right')
+-- map('n', '<C-h>', '<C-w>h', 'Window left')
+-- map('n', '<C-j>', '<C-w>j', 'Window down')
+-- map('n', '<C-k>', '<C-w>k', 'Window up')
+-- map('n', '<C-l>', '<C-w>l', 'Window right')
 map('n', '<leader>-', '<cmd>split<cr>', 'Split horizontal')
 map('n', '<leader>|', '<cmd>vsplit<cr>', 'Split vertical')
 
