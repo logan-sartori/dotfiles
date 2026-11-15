@@ -45,6 +45,7 @@ o.smartindent = true
 o.list = true
 o.listchars = 'tab:» ,trail:·,nbsp:␣'
 o.showmode = false -- statusline shows it
+o.exrc = true
 vim.schedule(function() o.clipboard = 'unnamedplus' end) -- schedule: faster startup
 
 -------------------------------------------------------------------------------
@@ -100,29 +101,29 @@ require('lazy').setup({
       config = function()
         require("koda").setup({
           on_highlights = function(hl, c)
-            -- local var = "#d0d0d0"
-            -- local member = "#a0a0a0"
-            -- local punct = "#5c5c5c"
-            --
-            -- hl["@variable"]               = { fg = var }
-            -- hl["@variable.parameter"]     = { fg = var, italic = true }
-            -- hl["@variable.member"]        = { fg = member }
-            -- hl["@property"]               = { link = "@variable.member" }
-            -- hl["@punctuation.bracket"]    = { fg = punct }
-            -- hl["@punctuation.delimiter"]  = { fg = punct }
-            -- hl["@type"]                   = { fg = c.keyword }
-            --
-            -- hl["@lsp.type.variable"]    = { link = "@variable" }
-            -- hl["@lsp.type.parameter"]   = { link = "@variable.parameter" }
-            -- hl["@lsp.type.property"]    = { link = "@variable.member" }
-            -- hl["@lsp.type.type"]        = { link = "@type" }
-            -- hl["@lsp.type.class"]       = { link = "@type" }
-            -- hl["@lsp.type.enum"]        = { link = "@type" }
-            -- hl["@lsp.type.enumMember"]  = { link = "Constant" }
-            -- hl["@lsp.typemod.variable.globalScope"] = { fg = c.emphasis }
-            -- hl["@lsp.typemod.variable.fileScope"]   = { fg = c.emphasis }
-            -- hl["@lsp.typemod.variable.static"]      = { fg = c.emphasis }
-            -- hl["@lsp.mod.readonly"]                 = {}
+            local var = "#d0d0d0"
+            local member = "#a0a0a0"
+            local punct = "#5c5c5c"
+
+            hl["@variable"]               = { fg = var }
+            hl["@variable.parameter"]     = { fg = var, italic = true }
+            hl["@variable.member"]        = { fg = member }
+            hl["@property"]               = { link = "@variable.member" }
+            hl["@punctuation.bracket"]    = { fg = punct }
+            hl["@punctuation.delimiter"]  = { fg = punct }
+            hl["@type"]                   = { fg = c.keyword }
+
+            hl["@lsp.type.variable"]    = { link = "@variable" }
+            hl["@lsp.type.parameter"]   = { link = "@variable.parameter" }
+            hl["@lsp.type.property"]    = { link = "@variable.member" }
+            hl["@lsp.type.type"]        = { link = "@type" }
+            hl["@lsp.type.class"]       = { link = "@type" }
+            hl["@lsp.type.enum"]        = { link = "@type" }
+            hl["@lsp.type.enumMember"]  = { link = "Constant" }
+            hl["@lsp.typemod.variable.globalScope"] = { fg = c.emphasis }
+            hl["@lsp.typemod.variable.fileScope"]   = { fg = c.emphasis }
+            hl["@lsp.typemod.variable.static"]      = { fg = c.emphasis }
+            hl["@lsp.mod.readonly"]                 = {}
           end,
         })
         vim.cmd("colorscheme koda")
@@ -435,6 +436,55 @@ require('lazy').setup({
         { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
         { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
       },
+    },
+    {
+      'ggml-org/llama.vim',
+      init = function()
+        vim.g.llama_config = {
+          -- llama.cpp server
+          endpoint_fim =  "http://127.0.0.1:9931/infill",
+          endpoint_inst = "http://127.0.0.1:9931/v1/chat/completions",
+
+          -- FIM context
+          n_prefix = 256,
+          n_suffix = 64,
+
+          -- Generation
+          n_predict = 128,
+
+          -- Keep suggestions reasonably fast
+          t_max_predict_ms = 1000,
+
+          -- Automatically generate suggestions
+          auto_fim = true,
+          fim_debounce_ms = 100,
+
+          -- Don't generate if there's already lots of code
+          -- to the right of the cursor
+          max_line_suffix = 8,
+
+          -- Extra repository context
+          ring_n_chunks = 16,
+          ring_chunk_size = 64,
+          ring_scope = 1024,
+
+          -- Don't clutter the buffer too much
+          show_info = 1,
+
+          -- Keymaps
+          keymap_fim_trigger = "<leader>llf",
+          keymap_fim_accept_full = "<Tab>",
+          keymap_fim_accept_line = "<S-Tab>",
+          keymap_fim_accept_word = "<leader>ll]",
+          keymap_fim_next = "<C-L>",
+          keymap_fim_prev = "<C-H>",
+
+          -- Don't need instruction editing initially
+          keymap_inst_trigger = "<leader>lli",
+
+          enable_at_startup = true,
+        }
+      end
     }
   },
   defaults = { lazy = false, version = false }, -- plugins: latest commit (many tagged releases are stale)
