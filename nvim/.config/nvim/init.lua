@@ -473,8 +473,8 @@ require('lazy').setup({
 
           -- Keymaps
           keymap_fim_trigger = "<leader>llf",
-          keymap_fim_accept_full = "<Tab>",
-          keymap_fim_accept_line = "<S-Tab>",
+          keymap_fim_accept_full = "<S-Tab>",
+          keymap_fim_accept_line = "<Tab>",
           keymap_fim_accept_word = "<leader>ll]",
           keymap_fim_next = "<C-L>",
           keymap_fim_prev = "<C-H>",

@@ -3,9 +3,9 @@ TERM = "xterm-256color"
 
 [font]
 normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
-bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+bold   = { family = "JetBrainsMono Nerd Font", style = "Bold" }
 italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
-size = 11
+size   = 11
 
 [window]
 padding.x = 14
@@ -18,37 +18,40 @@ bindings = [
     { key = "Insert", mods = "Control", action = "Copy" }
 ]
 
-[colors.primary]
-background = "#101010"
-foreground = "#b9b9b9"
+[general]
+import = ["themes/mono.toml"]
 
-[colors.cursor]
-cursor = "#b9b9b9"
-text = "#101010"
-
-[colors.selection]
-background = "#b9b9b9"
-text = "#101010"
-
-[colors.normal]
-black = "#101010"
-red = "#7c7c7c"
-green = "#8e8e8e"
-yellow = "#a0a0a0"
-blue = "#686868"
-magenta = "#747474"
-cyan = "#868686"
-white = "#b9b9b9"
-
-[colors.bright]
-black = "#525252"
-red = "#7c7c7c"
-green = "#8e8e8e"
-yellow = "#a0a0a0"
-blue = "#686868"
-magenta = "#747474"
-cyan = "#868686"
-white = "#f7f7f7"
+# [colors.primary]
+# background = "#101010"
+# foreground = "#b9b9b9"
+#
+# [colors.cursor]
+# cursor = "#b9b9b9"
+# text = "#101010"
+#
+# [colors.selection]
+# background = "#b9b9b9"
+# text = "#101010"
+#
+# [colors.normal]
+# black = "#101010"
+# red = "#7c7c7c"
+# green = "#8e8e8e"
+# yellow = "#a0a0a0"
+# blue = "#686868"
+# magenta = "#747474"
+# cyan = "#868686"
+# white = "#b9b9b9"
+#
+# [colors.bright]
+# black = "#525252"
+# red = "#7c7c7c"
+# green = "#8e8e8e"
+# yellow = "#a0a0a0"
+# blue = "#686868"
+# magenta = "#747474"
+# cyan = "#868686"
+# white = "#f7f7f7"
 
 # [colors]
 # draw_bold_text_with_bright_colors = true
@@ -80,3 +83,4 @@ white = "#f7f7f7"
 # magenta = "#8a8a8a"
 # cyan = "#9e9e9e"
 # white = "#ffffff"
+
