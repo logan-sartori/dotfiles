@@ -341,6 +341,8 @@ require('lazy').setup({
           },
         })
 
+        vim.lsp.enable('ty')
+
         vim.diagnostic.config({
           severity_sort = true,
           virtual_text = { spacing = 2, prefix = '●' },
