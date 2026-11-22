@@ -4,19 +4,29 @@ set -euo pipefail
 home="${HOME:?HOME is not set}"
 class="arch-screensaver"
 preview="$home/.local/share/arch-screensaver/preview.sh"
+runtime_dir="${XDG_RUNTIME_DIR:-/tmp}"
 
 mapfile -t monitors < <(hyprctl monitors -j | jq -r '.[].name')
 if ((${#monitors[@]} == 0)); then
   exit 0
 fi
 
+session_dir="$(mktemp -d "$runtime_dir/arch-screensaver.XXXXXX")"
+barrier="$session_dir/ready"
+seed="$(od -An -N4 -tu4 /dev/urandom | tr -d '[:space:]')"
 cursor_was_invisible="$(hyprctl getoption cursor:invisible -j | jq -r '.bool')"
+initial_cursor=""
 restore_cursor() {
   hyprctl eval "hl.config({ cursor = { invisible = $cursor_was_invisible } })" >/dev/null 2>&1 \
     || hyprctl keyword cursor:invisible "$cursor_was_invisible" >/dev/null 2>&1 \
     || true
 }
-trap restore_cursor EXIT
+cleanup() {
+  restore_cursor
+  rm -f -- "$barrier"
+  rmdir -- "$session_dir" 2>/dev/null || true
+}
+trap cleanup EXIT
 
 for monitor in "${monitors[@]}"; do
   title="ArchSaver $monitor"
@@ -24,7 +34,9 @@ for monitor in "${monitors[@]}"; do
   uwsm-app -- alacritty --class "$class" \
     --title "$title" \
     -o 'window.startup_mode="Fullscreen"' \
-    -e "$preview" &
+    -o 'colors.primary.background="#000000"' \
+    -o 'window.opacity=1.0' \
+    -e "$preview" --seed "$seed" --barrier "$barrier" &
 
   # Wait for this terminal to register before launching the next monitor.
   for _ in {1..50}; do
@@ -41,9 +53,10 @@ done
 hyprctl eval 'hl.config({ cursor = { invisible = true } })' >/dev/null 2>&1 \
   || hyprctl keyword cursor:invisible true >/dev/null 2>&1
 
-# Window rules place both terminals silently, without focus or cursor warps.
-# Capture the pointer only after the windows are up to ignore startup effects.
+# Release both terminals only after they're created, so their seeded effects
+# start together. Window rules place them silently without cursor warps.
 initial_cursor="$(hyprctl cursorpos)"
+touch "$barrier"
 
 # Poll pointer position because a fullscreen terminal doesn't receive mouse
 # movement as terminal input. hypridle's resume action remains a second path.

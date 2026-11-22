@@ -1,8 +1,9 @@
 # Arch TTE screensaver
 
 This package contains the block-character Arch Linux mark and launchers. TTE
-chooses a random effect each cycle, similar to Omarchy. The idle launcher opens
-one fullscreen terminal per active monitor and hides the cursor while they run.
+chooses a random effect each cycle, similar to Omarchy. Both fullscreen
+terminals share a seed and start barrier, so the monitors play the same effect
+in sync. The launcher also hides the cursor while they run.
 
 ```sh
 ~/.local/share/arch-screensaver/preview.sh

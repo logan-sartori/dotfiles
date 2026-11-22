@@ -5,18 +5,41 @@ here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   cat <<'EOF'
-Usage: ./preview.sh [--once]
+Usage: ./preview.sh [--once] [--seed NUMBER] [--barrier FILE]
 
-Runs the Arch mark with a random TTE effect each cycle.
-By default, it repeats until you press Ctrl-C.
+Runs the Arch mark with random TTE effects. A shared seed and barrier let
+separate monitor instances begin the same effect together.
 EOF
 }
 
 once=0
-if [[ "${1:-}" == "--once" ]]; then
-  once=1
-elif [[ $# -gt 0 ]]; then
-  usage
+seed=""
+barrier=""
+while (($#)); do
+  case "$1" in
+    --once)
+      once=1
+      shift
+      ;;
+    --seed)
+      [[ $# -ge 2 ]] || { usage; exit 2; }
+      seed="$2"
+      shift 2
+      ;;
+    --barrier)
+      [[ $# -ge 2 ]] || { usage; exit 2; }
+      barrier="$2"
+      shift 2
+      ;;
+    *)
+      usage
+      exit 2
+      ;;
+  esac
+done
+
+if [[ -n "$seed" && ! "$seed" =~ ^[0-9]+$ ]]; then
+  echo "--seed must be an integer" >&2
   exit 2
 fi
 
@@ -57,8 +80,24 @@ trap cleanup EXIT
 trap dismiss INT
 trap 'exit 0' HUP TERM
 
+if [[ -n "$barrier" ]]; then
+  barrier_dir="${barrier%/*}"
+  while [[ ! -e "$barrier" ]]; do
+    [[ -d "$barrier_dir" ]] || exit 0
+    sleep 0.02
+  done
+fi
+
 while :; do
-  "$tte_bin" "${common[@]}" --input-file "$here/sigil.txt" --random-effect </dev/null &
+  effect_args=(--random-effect)
+  if [[ -n "$seed" ]]; then
+    effect_args=(--seed "$seed" --random-effect)
+    seed=$(((seed + 1) % 2147483647))
+    if ((seed == 0)); then
+      seed=1
+    fi
+  fi
+  "$tte_bin" "${common[@]}" --input-file "$here/sigil.txt" "${effect_args[@]}" </dev/null &
   tte_pid=$!
   while kill -0 "$tte_pid" 2>/dev/null; do
     if IFS= read -r -s -n 1 -t 0.1 _; then
