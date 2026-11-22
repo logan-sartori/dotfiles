@@ -10,18 +10,25 @@ if ((${#monitors[@]} == 0)); then
   exit 0
 fi
 
-original_monitor="$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name' | head -n1)"
+cursor_was_invisible="$(hyprctl getoption cursor:invisible -j | jq -r '.bool')"
+restore_cursor() {
+  hyprctl eval "hl.config({ cursor = { invisible = $cursor_was_invisible } })" >/dev/null 2>&1 \
+    || hyprctl keyword cursor:invisible "$cursor_was_invisible" >/dev/null 2>&1 \
+    || true
+}
+trap restore_cursor EXIT
 
 for monitor in "${monitors[@]}"; do
-  previous_count="$(hyprctl clients -j | jq --arg class "$class" '[.[] | select(.class == $class)] | length')"
-  hyprctl eval "hl.dispatch(hl.dsp.focus({ monitor = \"$monitor\" }))" >/dev/null
+  title="ArchSaver $monitor"
+  previous_count="$(hyprctl clients -j | jq --arg title "$title" '[.[] | select(.title == $title)] | length')"
   uwsm-app -- alacritty --class "$class" \
+    --title "$title" \
     -o 'window.startup_mode="Fullscreen"' \
     -e "$preview" &
 
-  # Wait for this terminal to register before focusing the next monitor.
+  # Wait for this terminal to register before launching the next monitor.
   for _ in {1..50}; do
-    current_count="$(hyprctl clients -j | jq --arg class "$class" '[.[] | select(.class == $class)] | length')"
+    current_count="$(hyprctl clients -j | jq --arg title "$title" '[.[] | select(.title == $title)] | length')"
     if ((current_count > previous_count)); then
       break
     fi
@@ -29,12 +36,13 @@ for monitor in "${monitors[@]}"; do
   done
 done
 
-if [[ -n "$original_monitor" ]]; then
-  hyprctl eval "hl.dispatch(hl.dsp.focus({ monitor = \"$original_monitor\" }))" >/dev/null
-fi
+# Hide the compositor cursor while the saver is active. The EXIT trap restores
+# its previous setting when the windows close or this launcher exits.
+hyprctl eval 'hl.config({ cursor = { invisible = true } })' >/dev/null 2>&1 \
+  || hyprctl keyword cursor:invisible true >/dev/null 2>&1
 
-# Focusing another monitor warps the cursor in this setup. Set the baseline
-# after monitor placement so that only real pointer movement dismisses it.
+# Window rules place both terminals silently, without focus or cursor warps.
+# Capture the pointer only after the windows are up to ignore startup effects.
 initial_cursor="$(hyprctl cursorpos)"
 
 # Poll pointer position because a fullscreen terminal doesn't receive mouse

@@ -324,6 +324,22 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
+-- Place the screensaver terminals without focusing a monitor or warping
+-- the cursor; otherwise Hypridle treats saver startup as user activity.
+hl.window_rule({
+    name = "arch-screensaver-dp1",
+    match = { title = "^ArchSaver DP-1$" },
+    monitor = "DP-1 silent",
+    no_focus = true,
+})
+
+hl.window_rule({
+    name = "arch-screensaver-dp2",
+    match = { title = "^ArchSaver DP-2$" },
+    monitor = "DP-2 silent",
+    no_focus = true,
+})
+
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
