@@ -7,6 +7,8 @@
 --   tree-sitter CLI + C compiler   (nvim-treesitter `main` branch builds parsers locally)
 --   a Nerd Font in your terminal   (icons)
 --   optional: lua-language-server  (editing this config)
+--   optional: ty                   (Python LSP)
+--   optional: llama.cpp server     (llama.vim, toggle with <leader>tl)
 --
 -- Plugin workflow:
 --   :Lazy            -> UI (install / update / clean / profile)
@@ -27,7 +29,7 @@ o.cursorline = true
 o.scrolloff = 8
 o.wrap = false
 o.termguicolors = true
--- o.winborder = 'rounded'
+o.winborder = 'rounded' -- all floating windows (hover, diagnostics, ...)
 o.splitright = true
 o.splitbelow = true
 o.ignorecase = true
@@ -41,11 +43,9 @@ o.timeoutlen = 400
 o.expandtab = true
 o.shiftwidth = 4
 o.tabstop = 4
-o.smartindent = true
 o.list = true
 o.listchars = 'tab:» ,trail:·,nbsp:␣'
 o.showmode = false -- statusline shows it
-o.exrc = true
 vim.schedule(function() o.clipboard = 'unnamedplus' end) -- schedule: faster startup
 
 -------------------------------------------------------------------------------
@@ -77,61 +77,48 @@ require('lazy').setup({
   spec = {
 
     ---------------------------------------------------------------------------
-    -- Colorscheme
+    -- Colorschemes (only koda is loaded at startup; others load on :colorscheme)
     ---------------------------------------------------------------------------
+    { 'vague-theme/vague.nvim', lazy = true, opts = { transparent = false } },
+    { 'catppuccin/nvim', name = 'catppuccin', lazy = true },
     {
-      'vague-theme/vague.nvim',
-      lazy = false,
-      priority = 1000, -- load before everything else
+      'oskarnurm/koda.nvim',
+      lazy = false,    -- main colorscheme: load during startup
+      priority = 1000, -- before all other start plugins
       config = function()
-        require('vague').setup({ transparent = false })
-        -- vim.cmd.colorscheme('vague')
-      end,
-    },
-    {
-      'catppuccin/nvim',
-      name = "catppuccin",
-      priority = 1000,
-    },
-
-    {
-      "oskarnurm/koda.nvim",
-      lazy = false, -- make sure we load this during startup if it is your main colorscheme
-      priority = 1000, -- make sure to load this before all the other start plugins
-      config = function()
-        require("koda").setup({
+        require('koda').setup({
           on_highlights = function(hl, c)
-            local var = "#d0d0d0"
-            local member = "#a0a0a0"
-            local punct = "#5c5c5c"
+            local var = '#d0d0d0'
+            local member = '#a0a0a0'
+            local punct = '#5c5c5c'
 
-            hl["@variable"]               = { fg = var }
-            hl["@variable.parameter"]     = { fg = var, italic = true }
-            hl["@variable.member"]        = { fg = member }
-            hl["@property"]               = { link = "@variable.member" }
-            hl["@punctuation.bracket"]    = { fg = punct }
-            hl["@punctuation.delimiter"]  = { fg = punct }
-            hl["@type"]                   = { fg = c.keyword }
+            hl['@variable']               = { fg = var }
+            hl['@variable.parameter']     = { fg = var, italic = true }
+            hl['@variable.member']        = { fg = member }
+            hl['@property']               = { link = '@variable.member' }
+            hl['@punctuation.bracket']    = { fg = punct }
+            hl['@punctuation.delimiter']  = { fg = punct }
+            hl['@type']                   = { fg = c.keyword }
 
-            hl["@lsp.type.variable"]    = { link = "@variable" }
-            hl["@lsp.type.parameter"]   = { link = "@variable.parameter" }
-            hl["@lsp.type.property"]    = { link = "@variable.member" }
-            hl["@lsp.type.type"]        = { link = "@type" }
-            hl["@lsp.type.class"]       = { link = "@type" }
-            hl["@lsp.type.enum"]        = { link = "@type" }
-            hl["@lsp.type.enumMember"]  = { link = "Constant" }
-            hl["@lsp.typemod.variable.globalScope"] = { fg = c.emphasis }
-            hl["@lsp.typemod.variable.fileScope"]   = { fg = c.emphasis }
-            hl["@lsp.typemod.variable.static"]      = { fg = c.emphasis }
-            hl["@lsp.mod.readonly"]                 = {}
+            hl['@lsp.type.variable']    = { link = '@variable' }
+            hl['@lsp.type.parameter']   = { link = '@variable.parameter' }
+            hl['@lsp.type.property']    = { link = '@variable.member' }
+            hl['@lsp.type.type']        = { link = '@type' }
+            hl['@lsp.type.class']       = { link = '@type' }
+            hl['@lsp.type.enum']        = { link = '@type' }
+            hl['@lsp.type.enumMember']  = { link = 'Constant' }
+            hl['@lsp.typemod.variable.globalScope'] = { fg = c.emphasis }
+            hl['@lsp.typemod.variable.fileScope']   = { fg = c.emphasis }
+            hl['@lsp.typemod.variable.static']      = { fg = c.emphasis }
+            hl['@lsp.mod.readonly']                 = {}
           end,
         })
-        vim.cmd("colorscheme koda")
+        vim.cmd.colorscheme('koda')
       end,
     },
 
     ---------------------------------------------------------------------------
-    -- mini.nvim
+    -- mini.nvim (mini.clue is the keymap-hint popup; which-key removed)
     ---------------------------------------------------------------------------
     {
       'nvim-mini/mini.nvim',
@@ -198,24 +185,11 @@ require('lazy').setup({
       keys = {
         { '<leader><leader>', fzf('buffers'), desc = 'Switch buffer' },
         { '<leader>ff', fzf('files'), desc = 'Files' },
-        {
-          "<leader>fF",
-          function()
-            require("fzf-lua").files({ cwd = vim.fn.expand("%:p:h") })
-          end,
-          desc = "Files (buffer dir)",
-        },
-        {
-          "<leader>fG",
-          function()
-            require("fzf-lua").live_grep({ cwd = vim.fn.expand("%:p:h") })
-          end,
-          desc = "Grep (buffer dir)",
-        },
+        { '<leader>fF', function() require('fzf-lua').files({ cwd = vim.fn.expand('%:p:h') }) end, desc = 'Files (buffer dir)' },
         { '<leader>fg', fzf('live_grep'), desc = 'Live grep' },
+        { '<leader>fG', function() require('fzf-lua').live_grep({ cwd = vim.fn.expand('%:p:h') }) end, desc = 'Grep (buffer dir)' },
         { '<leader>fw', fzf('grep_cword'), desc = 'Grep word under cursor' },
         { '<leader>fw', fzf('grep_visual'), mode = 'x', desc = 'Grep selection' },
-        { '<leader>fb', fzf('buffers'), desc = 'Buffers' },
         { '<leader>fo', fzf('oldfiles'), desc = 'Recent files' },
         { '<leader>fr', fzf('resume'), desc = 'Resume last picker' },
         { '<leader>fh', fzf('helptags'), desc = 'Help tags' },
@@ -262,11 +236,17 @@ require('lazy').setup({
       build = ':TSUpdate',
       config = function()
         require('nvim-treesitter').install({
-          'c', 'cpp', 'cmake', 'make', 'lua', 'vim', 'vimdoc', 'query',
+          'c', 'cpp', 'cmake', 'make', 'lua', 'vim', 'vimdoc', 'query', 'python',
           'bash', 'json', 'yaml', 'toml', 'markdown', 'markdown_inline', 'diff',
         })
         vim.api.nvim_create_autocmd('FileType', {
-          callback = function(ev) pcall(vim.treesitter.start, ev.buf) end, -- skip silently if no parser
+          callback = function(ev)
+            -- skip silently if there is no parser for this filetype
+            if pcall(vim.treesitter.start, ev.buf) then
+              -- treesitter-based indentation (not automatic on the main branch)
+              vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
+          end,
         })
       end,
     },
@@ -289,7 +269,7 @@ require('lazy').setup({
         -- Try 'enter' (accept with <CR>) or 'super-tab' if you prefer.
         keymap = {
           preset = 'default',
-          ['<C-f>'] = { 'accept' },
+          ['<C-f>'] = { 'accept' }, -- note: overrides the preset's scroll-docs-down
         },
         appearance = { nerd_font_variant = 'mono' },
         completion = {
@@ -324,11 +304,7 @@ require('lazy').setup({
             '--function-arg-placeholders=false',
             '--fallback-style=llvm',
           },
-          init_options = {
-            usePlaceholders = false,
-            completeUnimported = true,
-            clangdFileStatus = true,
-          },
+          init_options = { clangdFileStatus = true },
         })
 
         vim.lsp.config('lua_ls', {
@@ -341,12 +317,10 @@ require('lazy').setup({
           },
         })
 
-        vim.lsp.enable('ty')
-
         vim.diagnostic.config({
           severity_sort = true,
           virtual_text = { spacing = 2, prefix = '●' },
-          float = { border = 'rounded', source = true },
+          float = { source = true }, -- border comes from o.winborder
           signs = {
             text = {
               [vim.diagnostic.severity.ERROR] = '',
@@ -383,69 +357,77 @@ require('lazy').setup({
             end, 'Toggle inlay hints')
 
             local client = vim.lsp.get_client_by_id(ev.data.client_id)
-            if client and client.name == 'clangd' then
-              -- command provided by nvim-lspconfig's clangd config
-              map('<leader>ch', '<cmd>LspClangdSwitchSourceHeader<cr>', 'Switch source/header')
+            if client then
+              -- inlay hints on by default where supported
+              if client:supports_method('textDocument/inlayHint') then
+                vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+              end
+              if client.name == 'clangd' then
+                -- command provided by nvim-lspconfig's clangd config
+                map('<leader>ch', '<cmd>LspClangdSwitchSourceHeader<cr>', 'Switch source/header')
+              end
             end
           end,
         })
 
         vim.lsp.enable('clangd')
         if vim.fn.executable('lua-language-server') == 1 then vim.lsp.enable('lua_ls') end
+        if vim.fn.executable('ty') == 1 then vim.lsp.enable('ty') end
       end,
     },
+
+    ---------------------------------------------------------------------------
+    -- UI / navigation extras
+    ---------------------------------------------------------------------------
     {
       'nvim-lualine/lualine.nvim',
       dependencies = { 'nvim-tree/nvim-web-devicons' },
-      opts = {}
+      opts = {},
     },
     {
-      "folke/flash.nvim",
-      event = "VeryLazy",
+      'folke/flash.nvim',
+      event = 'VeryLazy',
       ---@type Flash.Config
       opts = {},
       keys = {
-        { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-        { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
-        { "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
-        { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
-        { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
+        { 's', mode = { 'n', 'x', 'o' }, function() require('flash').jump() end, desc = 'Flash' },
+        { 'S', mode = { 'n', 'x', 'o' }, function() require('flash').treesitter() end, desc = 'Flash Treesitter' },
+        { 'r', mode = 'o', function() require('flash').remote() end, desc = 'Remote Flash' },
+        { 'R', mode = { 'o', 'x' }, function() require('flash').treesitter_search() end, desc = 'Treesitter Search' },
+        { '<c-s>', mode = { 'c' }, function() require('flash').toggle() end, desc = 'Toggle Flash Search' },
       },
     },
+    { 'sphamba/smear-cursor.nvim', opts = {} },
     {
-      "sphamba/smear-cursor.nvim",
-      opts = {},
-    },
-    {
-      "folke/which-key.nvim",
-      event = "VeryLazy",
-      opts = {},
-    },
-    {
-      "christoomey/vim-tmux-navigator",
+      'christoomey/vim-tmux-navigator',
       cmd = {
-        "TmuxNavigateLeft",
-        "TmuxNavigateDown",
-        "TmuxNavigateUp",
-        "TmuxNavigateRight",
-        "TmuxNavigatePrevious",
-        "TmuxNavigatorProcessList",
+        'TmuxNavigateLeft',
+        'TmuxNavigateDown',
+        'TmuxNavigateUp',
+        'TmuxNavigateRight',
+        'TmuxNavigatePrevious',
+        'TmuxNavigatorProcessList',
       },
       keys = {
-        { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
-        { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
-        { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
-        { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
-        { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+        { '<c-h>', '<cmd>TmuxNavigateLeft<cr>' },
+        { '<c-j>', '<cmd>TmuxNavigateDown<cr>' },
+        { '<c-k>', '<cmd>TmuxNavigateUp<cr>' },
+        { '<c-l>', '<cmd>TmuxNavigateRight<cr>' },
+        { '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>' },
       },
     },
+
+    ---------------------------------------------------------------------------
+    -- llama.vim (local FIM completion). Off at startup; toggle with <leader>tl.
+    -- Accept keys use Alt so they don't fight blink.cmp's <Tab> snippet jumping.
+    ---------------------------------------------------------------------------
     {
       'ggml-org/llama.vim',
       init = function()
         vim.g.llama_config = {
           -- llama.cpp server
-          endpoint_fim =  "http://127.0.0.1:9931/infill",
-          endpoint_inst = "http://127.0.0.1:9931/v1/chat/completions",
+          endpoint_fim = 'http://127.0.0.1:9931/infill',
+          endpoint_inst = 'http://127.0.0.1:9931/v1/chat/completions',
 
           -- FIM context
           n_prefix = 256,
@@ -453,16 +435,13 @@ require('lazy').setup({
 
           -- Generation
           n_predict = 128,
-
-          -- Keep suggestions reasonably fast
-          t_max_predict_ms = 1000,
+          t_max_predict_ms = 1000, -- keep suggestions reasonably fast
 
           -- Automatically generate suggestions
           auto_fim = true,
           fim_debounce_ms = 100,
 
-          -- Don't generate if there's already lots of code
-          -- to the right of the cursor
+          -- Don't generate if there's already lots of code to the right of the cursor
           max_line_suffix = 8,
 
           -- Extra repository context
@@ -470,27 +449,27 @@ require('lazy').setup({
           ring_chunk_size = 64,
           ring_scope = 1024,
 
-          -- Don't clutter the buffer too much
           show_info = 1,
 
-          -- Keymaps
-          keymap_fim_trigger = "<leader>llf",
-          keymap_fim_accept_full = "<S-Tab>",
-          keymap_fim_accept_line = "<Tab>",
-          keymap_fim_accept_word = "<leader>ll]",
-          keymap_fim_next = "<C-L>",
-          keymap_fim_prev = "<C-H>",
+          -- Keymaps (Alt-based to avoid <Tab> / <C-h> / <C-l> clashes)
+          keymap_fim_trigger = '<leader>llf',
+          keymap_fim_accept_full = '<M-l>',
+          keymap_fim_accept_line = '<M-;>',
+          keymap_fim_accept_word = '<M-w>',
+          keymap_fim_next = '<M-n>',
+          keymap_fim_prev = '<M-p>',
+          keymap_inst_trigger = '<leader>lli',
 
-          -- Don't need instruction editing initially
-          keymap_inst_trigger = "<leader>lli",
-
-          enable_at_startup = true,
+          enable_at_startup = false, -- no server running = no connection-error spam
         }
-      end
-    }
+      end,
+      keys = {
+        { '<leader>tl', '<cmd>LlamaToggle<cr>', desc = 'Toggle llama.vim' },
+      },
+    },
   },
   defaults = { lazy = false, version = false }, -- plugins: latest commit (many tagged releases are stale)
-  install = { colorscheme = { 'vague', 'habamax' } },
+  install = { colorscheme = { 'koda', 'habamax' } },
   checker = { enabled = false },                -- set true for background update checks
   change_detection = { notify = false },
   performance = {
@@ -514,15 +493,11 @@ map('n', 'n', 'nzzzv', 'Next match (centered)')
 map('n', 'N', 'Nzzzv', 'Prev match (centered)')
 map('n', '<C-d>', '<C-d>zz', 'Half page down (centered)')
 map('n', '<C-u>', '<C-u>zz', 'Half page up (centered)')
-map('n', '<leader><Tab>', '<cmd>b#<cr>', 'Half page up (centered)')
+map('n', '<leader><Tab>', '<cmd>b#<cr>', 'Alternate buffer')
 map('x', '<leader>p', '"_dP', 'Paste without clobbering register')
 map('t', '<Esc><Esc>', [[<C-\><C-n>]], 'Terminal normal mode')
 
--- Windows
--- map('n', '<C-h>', '<C-w>h', 'Window left')
--- map('n', '<C-j>', '<C-w>j', 'Window down')
--- map('n', '<C-k>', '<C-w>k', 'Window up')
--- map('n', '<C-l>', '<C-w>l', 'Window right')
+-- Windows (<C-h/j/k/l> are handled by vim-tmux-navigator)
 map('n', '<leader>-', '<cmd>split<cr>', 'Split horizontal')
 map('n', '<leader>|', '<cmd>vsplit<cr>', 'Split vertical')
 
