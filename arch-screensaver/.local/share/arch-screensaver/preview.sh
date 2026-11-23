@@ -73,7 +73,7 @@ cleanup() {
   fi
 }
 dismiss() {
-  "$here/dismiss.sh" >/dev/null 2>&1 || true
+  "$here/dismiss.sh" --force >/dev/null 2>&1 || true
   exit 0
 }
 trap cleanup EXIT

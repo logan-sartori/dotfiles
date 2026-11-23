@@ -3,7 +3,8 @@
 This package contains the block-character Arch Linux mark and launchers. TTE
 chooses a random effect each cycle, similar to Omarchy. Both fullscreen
 terminals share a seed and start barrier, so the monitors play the same effect
-in sync. The launcher also hides the cursor while they run.
+in sync. The launcher hides the cursor while they run and ignores Hypridle's
+startup-generated resume event briefly; actual input still dismisses the saver.
 
 ```sh
 ~/.local/share/arch-screensaver/preview.sh

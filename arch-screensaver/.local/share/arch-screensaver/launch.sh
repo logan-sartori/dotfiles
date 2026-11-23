@@ -5,6 +5,7 @@ home="${HOME:?HOME is not set}"
 class="arch-screensaver"
 preview="$home/.local/share/arch-screensaver/preview.sh"
 runtime_dir="${XDG_RUNTIME_DIR:-/tmp}"
+startup_marker="$runtime_dir/arch-screensaver-startup"
 
 mapfile -t monitors < <(hyprctl monitors -j | jq -r '.[].name')
 if ((${#monitors[@]} == 0)); then
@@ -14,6 +15,8 @@ fi
 session_dir="$(mktemp -d "$runtime_dir/arch-screensaver.XXXXXX")"
 barrier="$session_dir/ready"
 seed="$(od -An -N4 -tu4 /dev/urandom | tr -d '[:space:]')"
+started_ms="$(date +%s%3N)"
+printf '%s\n' "$started_ms" > "$startup_marker"
 cursor_was_invisible="$(hyprctl getoption cursor:invisible -j | jq -r '.bool')"
 initial_cursor=""
 restore_cursor() {
@@ -25,6 +28,9 @@ cleanup() {
   restore_cursor
   rm -f -- "$barrier"
   rmdir -- "$session_dir" 2>/dev/null || true
+  if [[ -r "$startup_marker" ]] && [[ "$(cat "$startup_marker")" == "$started_ms" ]]; then
+    rm -f -- "$startup_marker"
+  fi
 }
 trap cleanup EXIT
 
@@ -67,7 +73,7 @@ while :; do
   fi
   current_cursor="$(hyprctl cursorpos)"
   if [[ "$current_cursor" != "$initial_cursor" ]]; then
-    "$home/.local/share/arch-screensaver/dismiss.sh"
+    "$home/.local/share/arch-screensaver/dismiss.sh" --force
     exit 0
   fi
   sleep 0.1
