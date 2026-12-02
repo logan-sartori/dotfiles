@@ -150,7 +150,9 @@ vim.api.nvim_create_autocmd('VimResized', { -- keep splits equal after resize
 vim.api.nvim_create_autocmd('FileType', { -- 2-space indent for some filetypes
   group = aug,
   pattern = { 'lua', 'json', 'yaml', 'toml', 'cmake', 'markdown' },
-  callback = function() vim.bo.shiftwidth = 2; vim.bo.tabstop = 2 end,
+  callback = function()
+    vim.bo.shiftwidth = 2; vim.bo.tabstop = 2
+  end,
 })
 
 -------------------------------------------------------------------------------
@@ -189,8 +191,8 @@ require('lazy').setup({
     ---------------------------------------------------------------------------
 
     -- Only koda loads at startup; the others load on :colorscheme / the fzf picker.
-    { 'vague-theme/vague.nvim', lazy = true, opts = { transparent = false } },
-    { 'catppuccin/nvim', name = 'catppuccin', lazy = true },
+    { 'vague-theme/vague.nvim', lazy = true,         opts = { transparent = false } },
+    { 'catppuccin/nvim',        name = 'catppuccin', lazy = true },
     {
       'oskarnurm/koda.nvim',
       lazy = false,    -- main colorscheme: load during startup
@@ -198,34 +200,49 @@ require('lazy').setup({
       config = function()
         require('koda').setup({
           on_highlights = function(hl, c)
-            local var = '#d0d0d0'
-            local member = '#a0a0a0'
-            local punct = '#5c5c5c'
+            local var                               = '#d0d0d0'
+            local member                            = '#a0a0a0'
+            local punct                             = '#5c5c5c'
 
-            hl['@variable']               = { fg = var }
-            hl['@variable.parameter']     = { fg = var, italic = true }
-            hl['@variable.member']        = { fg = member }
-            hl['@property']               = { link = '@variable.member' }
-            hl['@punctuation.bracket']    = { fg = punct }
-            hl['@punctuation.delimiter']  = { fg = punct }
-            hl['@type']                   = { fg = c.keyword }
+            hl['@variable']                         = { fg = var }
+            hl['@variable.parameter']               = { fg = var, italic = true }
+            hl['@variable.member']                  = { fg = member }
+            hl['@property']                         = { link = '@variable.member' }
+            hl['@punctuation.bracket']              = { fg = punct }
+            hl['@punctuation.delimiter']            = { fg = punct }
+            hl['@type']                             = { fg = c.keyword }
 
-            hl['@lsp.type.variable']    = { link = '@variable' }
-            hl['@lsp.type.parameter']   = { link = '@variable.parameter' }
-            hl['@lsp.type.property']    = { link = '@variable.member' }
-            hl['@lsp.type.type']        = { link = '@type' }
-            hl['@lsp.type.class']       = { link = '@type' }
-            hl['@lsp.type.enum']        = { link = '@type' }
-            hl['@lsp.type.enumMember']  = { link = 'Constant' }
+            hl['@lsp.type.variable']                = { link = '@variable' }
+            hl['@lsp.type.parameter']               = { link = '@variable.parameter' }
+            hl['@lsp.type.property']                = { link = '@variable.member' }
+            hl['@lsp.type.type']                    = { link = '@type' }
+            hl['@lsp.type.class']                   = { link = '@type' }
+            hl['@lsp.type.enum']                    = { link = '@type' }
+            hl['@lsp.type.enumMember']              = { link = 'Constant' }
             hl['@lsp.typemod.variable.globalScope'] = { fg = c.emphasis }
             hl['@lsp.typemod.variable.fileScope']   = { fg = c.emphasis }
             hl['@lsp.typemod.variable.static']      = { fg = c.emphasis }
             hl['@lsp.mod.readonly']                 = {}
           end,
         })
-        vim.cmd.colorscheme('koda')
+        -- vim.cmd.colorscheme('koda')
       end,
     },
+    {
+      "zenbones-theme/zenbones.nvim",
+      -- Optionally install Lush. Allows for more configuration or extending the colorscheme
+      -- If you don't want to install lush, make sure to set g:zenbones_compat = 1
+      -- In Vim, compat mode is turned on as Lush only works in Neovim.
+      dependencies = "rktjmp/lush.nvim",
+      lazy = false,
+      priority = 1000,
+      -- you can set set configuration options here
+      config = function()
+          -- vim.g.zenbones_darken_comments = 45
+          vim.cmd.colorscheme('zenbones')
+      end
+    },
+
 
     {
       'nvim-lualine/lualine.nvim',
@@ -260,11 +277,11 @@ require('lazy').setup({
           window = { delay = 300 },
           triggers = {
             { mode = { 'n', 'x' }, keys = '<Leader>' },
-            { mode = 'n', keys = '[' }, { mode = 'n', keys = ']' },
+            { mode = 'n',          keys = '[' }, { mode = 'n', keys = ']' },
             { mode = { 'n', 'x' }, keys = 'g' },
             { mode = { 'n', 'x' }, keys = "'" }, { mode = { 'n', 'x' }, keys = '`' },
             { mode = { 'n', 'x' }, keys = '"' }, { mode = { 'i', 'c' }, keys = '<C-r>' },
-            { mode = 'n', keys = '<C-w>' },
+            { mode = 'n',          keys = '<C-w>' },
             { mode = { 'n', 'x' }, keys = 'z' },
           },
           clues = {
@@ -290,11 +307,11 @@ require('lazy').setup({
       ---@type Flash.Config
       opts = {},
       keys = {
-        { 's', mode = { 'n', 'x', 'o' }, function() require('flash').jump() end, desc = 'Flash' },
-        { 'S', mode = { 'n', 'x', 'o' }, function() require('flash').treesitter() end, desc = 'Flash Treesitter' },
-        { 'r', mode = 'o', function() require('flash').remote() end, desc = 'Remote Flash' },
-        { 'R', mode = { 'o', 'x' }, function() require('flash').treesitter_search() end, desc = 'Treesitter Search' },
-        { '<c-s>', mode = { 'c' }, function() require('flash').toggle() end, desc = 'Toggle Flash Search' },
+        { 's',     mode = { 'n', 'x', 'o' }, function() require('flash').jump() end,              desc = 'Flash' },
+        { 'S',     mode = { 'n', 'x', 'o' }, function() require('flash').treesitter() end,        desc = 'Flash Treesitter' },
+        { 'r',     mode = 'o',               function() require('flash').remote() end,            desc = 'Remote Flash' },
+        { 'R',     mode = { 'o', 'x' },      function() require('flash').treesitter_search() end, desc = 'Treesitter Search' },
+        { '<c-s>', mode = { 'c' },           function() require('flash').toggle() end,            desc = 'Toggle Flash Search' },
       },
     },
 
@@ -318,26 +335,26 @@ require('lazy').setup({
         winopts = { height = 0.85, width = 0.85, preview = { layout = 'flex', flip_columns = 140 } },
       },
       keys = {
-        { '<leader><leader>', fzf('buffers'), desc = 'Switch buffer' },
-        { '<leader>ff', fzf('files'), desc = 'Files' },
-        { '<leader>fF', function() require('fzf-lua').files({ cwd = vim.fn.expand('%:p:h') }) end, desc = 'Files (buffer dir)' },
-        { '<leader>fg', fzf('live_grep'), desc = 'Live grep' },
-        { '<leader>fG', function() require('fzf-lua').live_grep({ cwd = vim.fn.expand('%:p:h') }) end, desc = 'Grep (buffer dir)' },
-        { '<leader>fw', fzf('grep_cword'), desc = 'Grep word under cursor' },
-        { '<leader>fw', fzf('grep_visual'), mode = 'x', desc = 'Grep selection' },
-        { '<leader>fo', fzf('oldfiles'), desc = 'Recent files' },
-        { '<leader>fr', fzf('resume'), desc = 'Resume last picker' },
-        { '<leader>fh', fzf('helptags'), desc = 'Help tags' },
-        { '<leader>fk', fzf('keymaps'), desc = 'Keymaps' },
-        { '<leader>fd', fzf('diagnostics_document'), desc = 'Diagnostics (buffer)' },
-        { '<leader>fD', fzf('diagnostics_workspace'), desc = 'Diagnostics (workspace)' },
-        { '<leader>fc', fzf('colorschemes'), desc = 'Colorschemes' },
-        { '<leader>f/', fzf('lgrep_curbuf'), desc = 'Grep current buffer' },
-        { '<leader>/', fzf('blines'), desc = 'Fuzzy search buffer lines' },
-        { '<leader>fn', function() require('fzf-lua').files({ cwd = vim.fn.stdpath('config') }) end, desc = 'Neovim config files' },
-        { '<leader>gs', fzf('git_status'), desc = 'Git status' },
-        { '<leader>gc', fzf('git_commits'), desc = 'Git commits' },
-        { '<leader>gb', fzf('git_branches'), desc = 'Git branches' },
+        { '<leader><leader>', fzf('buffers'),                                                                desc = 'Switch buffer' },
+        { '<leader>ff',       fzf('files'),                                                                  desc = 'Files' },
+        { '<leader>fF',       function() require('fzf-lua').files({ cwd = vim.fn.expand('%:p:h') }) end,     desc = 'Files (buffer dir)' },
+        { '<leader>fg',       fzf('live_grep'),                                                              desc = 'Live grep' },
+        { '<leader>fG',       function() require('fzf-lua').live_grep({ cwd = vim.fn.expand('%:p:h') }) end, desc = 'Grep (buffer dir)' },
+        { '<leader>fw',       fzf('grep_cword'),                                                             desc = 'Grep word under cursor' },
+        { '<leader>fw',       fzf('grep_visual'),                                                            mode = 'x',                        desc = 'Grep selection' },
+        { '<leader>fo',       fzf('oldfiles'),                                                               desc = 'Recent files' },
+        { '<leader>fr',       fzf('resume'),                                                                 desc = 'Resume last picker' },
+        { '<leader>fh',       fzf('helptags'),                                                               desc = 'Help tags' },
+        { '<leader>fk',       fzf('keymaps'),                                                                desc = 'Keymaps' },
+        { '<leader>fd',       fzf('diagnostics_document'),                                                   desc = 'Diagnostics (buffer)' },
+        { '<leader>fD',       fzf('diagnostics_workspace'),                                                  desc = 'Diagnostics (workspace)' },
+        { '<leader>fc',       fzf('colorschemes'),                                                           desc = 'Colorschemes' },
+        { '<leader>f/',       fzf('lgrep_curbuf'),                                                           desc = 'Grep current buffer' },
+        { '<leader>/',        fzf('blines'),                                                                 desc = 'Fuzzy search buffer lines' },
+        { '<leader>fn',       function() require('fzf-lua').files({ cwd = vim.fn.stdpath('config') }) end,   desc = 'Neovim config files' },
+        { '<leader>gs',       fzf('git_status'),                                                             desc = 'Git status' },
+        { '<leader>gc',       fzf('git_commits'),                                                            desc = 'Git commits' },
+        { '<leader>gb',       fzf('git_branches'),                                                           desc = 'Git branches' },
       },
     },
 
@@ -354,7 +371,7 @@ require('lazy').setup({
         float = { max_width = 0.6, max_height = 0.7 },
       },
       keys = {
-        { '-', '<cmd>Oil<cr>', desc = 'Open parent directory (Oil)' },
+        { '-',         '<cmd>Oil<cr>',                               desc = 'Open parent directory (Oil)' },
         { '<leader>e', function() require('oil').toggle_float() end, desc = 'Oil (floating)' },
       },
     },
@@ -370,10 +387,10 @@ require('lazy').setup({
         'TmuxNavigatorProcessList',
       },
       keys = {
-        { '<c-h>', '<cmd>TmuxNavigateLeft<cr>' },
-        { '<c-j>', '<cmd>TmuxNavigateDown<cr>' },
-        { '<c-k>', '<cmd>TmuxNavigateUp<cr>' },
-        { '<c-l>', '<cmd>TmuxNavigateRight<cr>' },
+        { '<c-h>',  '<cmd>TmuxNavigateLeft<cr>' },
+        { '<c-j>',  '<cmd>TmuxNavigateDown<cr>' },
+        { '<c-k>',  '<cmd>TmuxNavigateUp<cr>' },
+        { '<c-l>',  '<cmd>TmuxNavigateRight<cr>' },
         { '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>' },
       },
     },
@@ -509,10 +526,6 @@ require('lazy').setup({
 
             local client = vim.lsp.get_client_by_id(ev.data.client_id)
             if client and client.name == 'clangd' then
-              -- hints on by default for clangd only (param names, deduced types); toggle with <leader>th
-              if client:supports_method('textDocument/inlayHint') then
-                vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
-              end
               -- command provided by nvim-lspconfig's clangd config
               bmap('<leader>ch', '<cmd>LspClangdSwitchSourceHeader<cr>', 'Switch source/header')
             end
