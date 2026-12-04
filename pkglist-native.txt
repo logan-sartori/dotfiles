@@ -83,6 +83,8 @@ neovim
 networkmanager
 nfs-utils
 nmap
+niri
+noctalia
 noto-fonts
 noto-fonts-emoji
 npm
@@ -154,8 +156,10 @@ wireguard-tools
 wl-clipboard
 xdelta3
 xdg-desktop-portal-gtk
+xdg-desktop-portal-gnome
 xdg-desktop-portal-hyprland
 xfce4-settings
+xwayland-satellite
 yazi
 zip
 zoxide
