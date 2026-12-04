@@ -1,2 +1,13 @@
 [theme]
 mode = "dark"
+
+[bar.default]
+widget_spacing = 8
+
+[location]
+auto_locate = false
+address = "Arlington, VA"
+
+[weather]
+enabled = true
+unit = "imperial"
