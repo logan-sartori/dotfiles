@@ -3,6 +3,10 @@ mode = "dark"
 
 [bar.default]
 widget_spacing = 8
+end = ["media", "tray", "notifications", "weather", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+[widget.clock]
+format = "{:%-I:%M %p}"
 
 [location]
 auto_locate = false
@@ -11,3 +15,7 @@ address = "Arlington, VA"
 [weather]
 enabled = true
 unit = "imperial"
+
+[bar.default.monitor.dp1]
+match = "DP-1"
+enabled = false

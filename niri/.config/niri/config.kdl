@@ -60,13 +60,15 @@ hotkey-overlay {
 screenshot-path "~/pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
+    geometry-corner-radius 4
+    clip-to-geometry true
 }
 
 window-rule {
-    geometry-corner-radius 4
-    clip-to-geometry true
+    match app-id="^zen$"
+    open-floating true
+    default-column-width { fixed 400; }
+    default-window-height { fixed 600; }
 }
 
 binds {
