@@ -146,6 +146,7 @@ fbr() {
 eval "$(starship init zsh)"
 
 # ── History ────────────────────────────────────────────────────────────────────
+mkdir -p "$XDG_STATE_HOME/zsh"
 HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=100000
 SAVEHIST=100000
