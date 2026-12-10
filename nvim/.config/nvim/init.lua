@@ -191,59 +191,20 @@ require('lazy').setup({
     ---------------------------------------------------------------------------
 
     -- Only koda loads at startup; the others load on :colorscheme / the fzf picker.
-    { 'vague-theme/vague.nvim', lazy = true,         opts = { transparent = false } },
-    { 'catppuccin/nvim',        name = 'catppuccin', lazy = true },
     {
-      'oskarnurm/koda.nvim',
-      lazy = false,    -- main colorscheme: load during startup
-      priority = 1000, -- before all other start plugins
-      config = function()
-        require('koda').setup({
-          on_highlights = function(hl, c)
-            local var                               = '#d0d0d0'
-            local member                            = '#a0a0a0'
-            local punct                             = '#5c5c5c'
-
-            hl['@variable']                         = { fg = var }
-            hl['@variable.parameter']               = { fg = var, italic = true }
-            hl['@variable.member']                  = { fg = member }
-            hl['@property']                         = { link = '@variable.member' }
-            hl['@punctuation.bracket']              = { fg = punct }
-            hl['@punctuation.delimiter']            = { fg = punct }
-            hl['@type']                             = { fg = c.keyword }
-
-            hl['@lsp.type.variable']                = { link = '@variable' }
-            hl['@lsp.type.parameter']               = { link = '@variable.parameter' }
-            hl['@lsp.type.property']                = { link = '@variable.member' }
-            hl['@lsp.type.type']                    = { link = '@type' }
-            hl['@lsp.type.class']                   = { link = '@type' }
-            hl['@lsp.type.enum']                    = { link = '@type' }
-            hl['@lsp.type.enumMember']              = { link = 'Constant' }
-            hl['@lsp.typemod.variable.globalScope'] = { fg = c.emphasis }
-            hl['@lsp.typemod.variable.fileScope']   = { fg = c.emphasis }
-            hl['@lsp.typemod.variable.static']      = { fg = c.emphasis }
-            hl['@lsp.mod.readonly']                 = {}
-          end,
-        })
-        -- vim.cmd.colorscheme('koda')
-      end,
+      'vague-theme/vague.nvim', lazy = false, priority = 1000,
+      config = function() vim.cmd.colorscheme("vague") end
+    },
+    { 'catppuccin/nvim', name = 'catppuccin', lazy = false },
+    { 'oskarnurm/koda.nvim', lazy = false },
+    {
+      'zenbones-theme/zenbones.nvim',
+      dependencies = 'rktjmp/lush.nvim',
+      lazy = true,
     },
     {
-      "zenbones-theme/zenbones.nvim",
-      -- Optionally install Lush. Allows for more configuration or extending the colorscheme
-      -- If you don't want to install lush, make sure to set g:zenbones_compat = 1
-      -- In Vim, compat mode is turned on as Lush only works in Neovim.
-      dependencies = "rktjmp/lush.nvim",
-      lazy = false,
-      priority = 1000,
-      -- you can set set configuration options here
-      config = function()
-          -- vim.g.zenbones_darken_comments = 45
-          vim.cmd.colorscheme('zenbones')
-      end
+      'rose-pine/neovim', lazy = false, name = 'rose-pine'
     },
-
-
     {
       'nvim-lualine/lualine.nvim',
       dependencies = { 'nvim-tree/nvim-web-devicons' },
@@ -535,6 +496,7 @@ require('lazy').setup({
         vim.lsp.enable('clangd')
         if vim.fn.executable('lua-language-server') == 1 then vim.lsp.enable('lua_ls') end
         if vim.fn.executable('ty') == 1 then vim.lsp.enable('ty') end
+        vim.lsp.enable('gdscript')
       end,
     },
 

@@ -3,6 +3,8 @@
 // Check the wiki for a full description of the configuration:
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 
+prefer-no-csd
+
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
@@ -60,11 +62,11 @@ hotkey-overlay {
 screenshot-path "~/pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 window-rule {
-    geometry-corner-radius 4
+    geometry-corner-radius 6
     clip-to-geometry true
 }
 
-window-rule {
+/-window-rule {
     match app-id="^zen$"
     open-floating true
     default-column-width { fixed 400; }
@@ -103,6 +105,9 @@ binds {
     Mod+J     { focus-window-or-workspace-down; }
     Mod+K     { focus-window-or-workspace-up; }
     Mod+L     { focus-column-right; }
+    Mod+Escape { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+F1 { spawn "ddcutil" "setvcp" "0x60" "0x0f" "-d" "2"; }
+    Mod+F2 { spawn "ddcutil" "setvcp" "0x60" "0x12" "-d" "2"; }
 
     Mod+Ctrl+Left  { move-column-left; }
     Mod+Ctrl+Down  { move-window-down; }
@@ -244,7 +249,7 @@ binds {
     //
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    // Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
