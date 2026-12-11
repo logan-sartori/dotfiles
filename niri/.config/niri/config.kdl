@@ -59,7 +59,7 @@ hotkey-overlay {
     skip-at-startup
 }
 
-screenshot-path "~/pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 window-rule {
     geometry-corner-radius 6
@@ -85,7 +85,7 @@ overview {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+R hotkey-overlay-title="Open Noctalia Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+E hotkey-overlay-title="Open Files: nautilus" { spawn "nautilus"; }
     Mod+B hotkey-overlay-title="Open Browser: zen-browser" { spawn "zen-browser"; }
