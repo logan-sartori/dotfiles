@@ -19,7 +19,7 @@ o.scrolloff = 8
 o.wrap = false
 o.breakindent = true
 o.termguicolors = true
-o.winborder = 'rounded'
+-- o.winborder = 'rounded'
 o.showmode = false
 o.list = true
 o.listchars = 'tab:» ,trail:·,nbsp:␣'
@@ -154,10 +154,40 @@ end
 require('lazy').setup({
   spec = {
     -- Appearance
-    { 'oskarnurm/koda.nvim', priority = 1000 },
-    { 'vague-theme/vague.nvim', lazy = true },
-    { 'catppuccin/nvim', name = 'catppuccin', lazy = true },
+    { 'oskarnurm/koda.nvim' },
+    { 'vague-theme/vague.nvim' },
+    { 'catppuccin/nvim',           name = 'catppuccin',                              lazy = true },
     { 'nvim-lualine/lualine.nvim', dependencies = { 'nvim-tree/nvim-web-devicons' }, opts = {} },
+    { "ellisonleao/gruvbox.nvim",  priority = 1000 },
+    {
+      "loctvl842/monokai-pro.nvim",
+      lazy = false,
+      priority = 1000,
+      config = function()
+        require("monokai-pro").setup({
+          override_palette = function(filter)
+            return {
+              dark2 = "#0e0e0e",
+              dark1 = "#161616",
+              background = "#121212",
+              text = "#e6e6e6",
+              accent1 = "#ff6188",
+              accent2 = "#fc9867",
+              accent3 = "#ffd866",
+              accent4 = "#a9dc76",
+              accent5 = "#78dce8",
+              accent6 = "#ab9df2",
+              dimmed1 = "#a8a8a8",
+              dimmed2 = "#808080",
+              dimmed3 = "#505050",
+              dimmed4 = "#3a3a3a",
+              dimmed5 = "#1e1e1e",
+            }
+          end,
+        })
+        vim.cmd.colorscheme("monokai-pro")
+      end,
+    },
 
     -- Editing
     {
@@ -166,9 +196,9 @@ require('lazy').setup({
       config = function()
         require('mini.starter').setup()
         require('mini.ai').setup({ n_lines = 500 })
-        require('mini.surround').setup() -- sa / sd / sr
+        require('mini.surround').setup()  -- sa / sd / sr
         require('mini.pairs').setup()
-        require('mini.move').setup()     -- Alt-h/j/k/l
+        require('mini.move').setup()      -- Alt-h/j/k/l
         require('mini.splitjoin').setup() -- gS
         require('mini.bracketed').setup()
         require('mini.bufremove').setup()
@@ -183,10 +213,10 @@ require('lazy').setup({
             { mode = { 'n', 'x' }, keys = 'z' },
             { mode = { 'n', 'x' }, keys = '[' },
             { mode = { 'n', 'x' }, keys = ']' },
-            { mode = 'n', keys = '<C-w>' },
+            { mode = 'n',          keys = '<C-w>' },
             { mode = { 'n', 'x' }, keys = '"' },
             { mode = { 'n', 'x' }, keys = '`' },
-            { mode = 'i', keys = '<C-x>' },
+            { mode = 'i',          keys = '<C-x>' },
           },
           clues = {
             clue.gen_clues.builtin_completion(),
@@ -210,37 +240,29 @@ require('lazy').setup({
     {
       'ibhagwan/fzf-lua',
       cmd = 'FzfLua',
-      init = function()
-        -- route vim.ui.select (code actions etc.) through fzf-lua, loading it on demand
-        vim.ui.select = function(...)
-          require('lazy').load({ plugins = { 'fzf-lua' } })
-          require('fzf-lua').register_ui_select()
-          return vim.ui.select(...)
-        end
-      end,
       opts = {
         winopts = { height = 0.85, width = 0.85, preview = { layout = 'flex', flip_columns = 140 } },
       },
       keys = {
-        { '<leader><leader>', fzf('buffers'), desc = 'Switch buffer' },
-        { '<leader>ff', fzf('files'), desc = 'Files' },
-        { '<leader>fF', fzf('files', { cwd = vim.fn.expand('%:p:h') }), desc = 'Files (buffer dir)' },
-        { '<leader>fg', fzf('live_grep'), desc = 'Live grep' },
-        { '<leader>fG', fzf('live_grep', { cwd = vim.fn.expand('%:p:h') }), desc = 'Grep (buffer dir)' },
-        { '<leader>fw', fzf('grep_cword'), desc = 'Grep word under cursor' },
-        { '<leader>fw', fzf('grep_visual'), mode = 'x', desc = 'Grep selection' },
-        { '<leader>fo', fzf('oldfiles'), desc = 'Recent files' },
-        { '<leader>fr', fzf('resume'), desc = 'Resume last picker' },
-        { '<leader>fh', fzf('helptags'), desc = 'Help tags' },
-        { '<leader>fk', fzf('keymaps'), desc = 'Keymaps' },
-        { '<leader>fd', fzf('diagnostics_document'), desc = 'Diagnostics (buffer)' },
-        { '<leader>fD', fzf('diagnostics_workspace'), desc = 'Diagnostics (workspace)' },
-        { '<leader>fc', fzf('colorschemes'), desc = 'Colorschemes' },
-        { '<leader>fn', fzf('files', { cwd = vim.fn.stdpath('config') }), desc = 'Neovim config files' },
-        { '<leader>/', fzf('blines'), desc = 'Fuzzy search buffer lines' },
-        { '<leader>gs', fzf('git_status'), desc = 'Git status' },
-        { '<leader>gc', fzf('git_commits'), desc = 'Git commits' },
-        { '<leader>gb', fzf('git_branches'), desc = 'Git branches' },
+        { '<leader><leader>', fzf('buffers'),                                     desc = 'Switch buffer' },
+        { '<leader>ff',       fzf('files'),                                       desc = 'Files' },
+        { '<leader>fF',       fzf('files', { cwd = vim.fn.expand('%:p:h') }),     desc = 'Files (buffer dir)' },
+        { '<leader>fg',       fzf('live_grep'),                                   desc = 'Live grep' },
+        { '<leader>fG',       fzf('live_grep', { cwd = vim.fn.expand('%:p:h') }), desc = 'Grep (buffer dir)' },
+        { '<leader>fw',       fzf('grep_cword'),                                  desc = 'Grep word under cursor' },
+        { '<leader>fw',       fzf('grep_visual'),                                 mode = 'x',                        desc = 'Grep selection' },
+        { '<leader>fo',       fzf('oldfiles'),                                    desc = 'Recent files' },
+        { '<leader>fr',       fzf('resume'),                                      desc = 'Resume last picker' },
+        { '<leader>fh',       fzf('helptags'),                                    desc = 'Help tags' },
+        { '<leader>fk',       fzf('keymaps'),                                     desc = 'Keymaps' },
+        { '<leader>fd',       fzf('diagnostics_document'),                        desc = 'Diagnostics (buffer)' },
+        { '<leader>fD',       fzf('diagnostics_workspace'),                       desc = 'Diagnostics (workspace)' },
+        { '<leader>fc',       fzf('colorschemes'),                                desc = 'Colorschemes' },
+        { '<leader>fn',       fzf('files', { cwd = vim.fn.stdpath('config') }),   desc = 'Neovim config files' },
+        { '<leader>/',        fzf('blines'),                                      desc = 'Fuzzy search buffer lines' },
+        { '<leader>gs',       fzf('git_status'),                                  desc = 'Git status' },
+        { '<leader>gc',       fzf('git_commits'),                                 desc = 'Git commits' },
+        { '<leader>gb',       fzf('git_branches'),                                desc = 'Git branches' },
       },
     },
 
@@ -256,7 +278,7 @@ require('lazy').setup({
         float = { max_width = 0.6, max_height = 0.7 },
       },
       keys = {
-        { '-', '<cmd>Oil<cr>', desc = 'Open parent directory (Oil)' },
+        { '-',         '<cmd>Oil<cr>',                               desc = 'Open parent directory (Oil)' },
         { '<leader>e', function() require('oil').toggle_float() end, desc = 'Oil (floating)' },
       },
     },
@@ -265,10 +287,10 @@ require('lazy').setup({
       'christoomey/vim-tmux-navigator',
       cmd = { 'TmuxNavigateLeft', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigateRight', 'TmuxNavigatePrevious' },
       keys = {
-        { '<c-h>', '<cmd>TmuxNavigateLeft<cr>' },
-        { '<c-j>', '<cmd>TmuxNavigateDown<cr>' },
-        { '<c-k>', '<cmd>TmuxNavigateUp<cr>' },
-        { '<c-l>', '<cmd>TmuxNavigateRight<cr>' },
+        { '<c-h>',  '<cmd>TmuxNavigateLeft<cr>' },
+        { '<c-j>',  '<cmd>TmuxNavigateDown<cr>' },
+        { '<c-k>',  '<cmd>TmuxNavigateUp<cr>' },
+        { '<c-l>',  '<cmd>TmuxNavigateRight<cr>' },
         { '<c-\\>', '<cmd>TmuxNavigatePrevious<cr>' },
       },
     },
@@ -409,4 +431,4 @@ require('lazy').setup({
   },
 })
 
-pcall(vim.cmd.colorscheme, 'koda')
+-- pcall(vim.cmd.colorscheme, 'koda')

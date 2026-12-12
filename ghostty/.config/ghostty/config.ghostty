@@ -9,6 +9,7 @@ font-size = 11
 window-padding-x = 14
 window-padding-y = 14
 window-decoration = none
+confirm-close-surface = false
 
 # keybinds (match Alacritty's Shift+Insert paste, Ctrl+Insert copy)
 keybind = shift+insert=paste_from_clipboard
@@ -17,7 +18,10 @@ keybind = ctrl+insert=copy_to_clipboard
 # cursor
 cursor-style = block
 cursor-style-blink = true
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
+
+custom-shader = shaders/cursor_warp.glsl
+custom-shader-animation = always
 
 background = #101010
 foreground = #dcdcdc
@@ -46,10 +50,3 @@ palette = 13=#b8b8b8
 palette = 14=#cfcfcf
 palette = 15=#ffffff
 
-# shaders
-cursor-style = block
-cursor-style-blink = true
-shell-integration-features = no-cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
-
-custom-shader = shaders/cursor_warp.glsl
-custom-shader-animation = always

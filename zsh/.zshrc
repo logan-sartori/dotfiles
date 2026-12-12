@@ -96,6 +96,13 @@ mktmp() {
   cd "$(mktemp -d /tmp/${1:-tmp}.XXXXXXXXXX)"
 }
 
+chpwd() l
+
+alias "conf-nvim"="nvim ~/.config/nvim/init.lua"
+alias "conf-zsh"="nvim .zshrc"
+alias "conf-niri"="nvim ~/.config/niri/config.kdl"
+alias "conf-ghostty"="nvim ~/.config/ghostty/config.ghostty"
+
 # ── fzf ────────────────────────────────────────────────────────────────────────
 eval "$(fzf --zsh)"
 

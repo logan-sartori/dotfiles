@@ -41,7 +41,10 @@ layout {
     center-focused-column "never"
 
     preset-column-widths {
-        proportion 0.5
+        proportion 0.40
+        proportion 0.50
+        proportion 0.65
+        proportion 1.00
     }
 
     default-column-width { proportion 0.5; }
