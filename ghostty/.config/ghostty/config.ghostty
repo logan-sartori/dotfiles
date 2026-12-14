@@ -1,5 +1,5 @@
 # terminal
-term = xterm-256color
+term = xterm-ghostty
 
 # font
 font-family = JetBrainsMono Nerd Font
