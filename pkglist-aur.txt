@@ -1,0 +1,7 @@
+blue-yeti-autoreset
+coolercontrol-bin
+localsend-bin
+nct6687d-dkms-git
+rapidraw-bin
+yay
+zen-browser-bin
