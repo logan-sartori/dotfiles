@@ -26,10 +26,27 @@ zstyle ':completion:*' cache-path $ZCACHE/zcompcache
 
 # ── Keys ───────────────────────────────────────────────────
 bindkey -e
-bindkey '^[[A' history-beginning-search-backward
-bindkey '^[[B' history-beginning-search-forward
+
+# Up/Down: prefix history search (type "git ", press Up)
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey "${terminfo[kcuu1]}" up-line-or-beginning-search
+bindkey "${terminfo[kcud1]}" down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search      # fallback, normal mode
+bindkey '^[OA' up-line-or-beginning-search      # application mode (tmux etc.)
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# Ctrl+Left/Right: move by word
 bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
+
+# Home / End / Delete
+bindkey "${terminfo[khome]}" beginning-of-line
+bindkey "${terminfo[kend]}"  end-of-line
+bindkey "${terminfo[kdch1]}" delete-char
+
 
 # ── Plugins ────────────────────────────────────────────────
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
@@ -37,14 +54,13 @@ source $ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh
 bindkey '^ ' autosuggest-accept
 
 # ── Tools ──────────────────────────────────────────────────
-source <(fzf --zsh)                     # Ctrl+R / Ctrl+T / Alt+C (fzf >= 0.48)
+source <(fzf --zsh) # Ctrl+R / Ctrl+T / Alt+C (fzf >= 0.48)
 export FZF_DEFAULT_OPTS='--height=40% --layout=reverse --border'
-eval "$(zoxide init zsh)"               # z, zi
+eval "$(zoxide init zsh --cmd cd)"
 eval "$(starship init zsh)"
 
 # ── Aliases ────────────────────────────────────────────────
 alias ..="cd .." ...="cd ../.."
-alias cd="z"
 alias lg="lazygit"
 
 alias ssh="TERM=xterm-256color ssh"
