@@ -48,8 +48,10 @@ alias ..="cd .." ...="cd ../.."
 alias cd="z"
 alias lg="lazygit"
 
+alias ssh="TERM=xterm-256color ssh"
+
 if command -v bat &>/dev/null; then
-    alias cat="bat"
+    alias cat="bat --no-paging"
 fi
 
 alias t='tmux'
