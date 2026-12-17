@@ -1,5 +1,5 @@
 # ── Paths ──────────────────────────────────────────────────
-ZPLUGINS=${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins
+ZPLUGINS=/usr/share/zsh/plugins
 ZCACHE=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
 mkdir -p $ZCACHE
 
@@ -12,7 +12,6 @@ setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 HISTFILE=~/.zsh_history HISTSIZE=50000 SAVEHIST=50000
 
 # ── Completion ─────────────────────────────────────────────
-fpath=($ZPLUGINS/zsh-completions/src $fpath)
 autoload -Uz compinit
 if [[ -n $ZCACHE/zcompdump(#qN.mh+24) ]]; then
   compinit -d $ZCACHE/zcompdump        # rebuild once a day
@@ -75,8 +74,5 @@ fi
 
 chpwd() l
 
-# ── Update plugins: `zup` ──────────────────────────────────
-zup() { for d in $ZPLUGINS/*(/N); do git -C $d pull --quiet && echo "updated ${d:t}"; done }
-
 # ── Syntax highlighting: must be last ──────────────────────
-source $ZPLUGINS/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
