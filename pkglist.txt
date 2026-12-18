@@ -26,7 +26,6 @@ deno
 digikam
 discord
 dmidecode
-docker
 docker-compose
 dolphin-emu
 dosfstools
@@ -62,7 +61,6 @@ hyprpicker
 imv
 iperf3
 jq
-lazydocker
 lazygit
 less
 lib32-mangohud
@@ -78,7 +76,6 @@ mgba-qt
 mingw-w64-gcc
 mpd
 mpv
-mumble
 nautilus
 neovim
 networkmanager
@@ -104,6 +101,7 @@ picard
 piper
 pipewire
 pipewire-alsa
+podman
 polkit-gnome
 prettier
 prismlauncher
