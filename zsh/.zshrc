@@ -2,6 +2,7 @@
 ZPLUGINS=/usr/share/zsh/plugins
 ZCACHE=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
 mkdir -p $ZCACHE
+export PATH=$PATH:$HOME/.local/bin
 
 export EDITOR="nvim"
 export VISUAL="nvim"
